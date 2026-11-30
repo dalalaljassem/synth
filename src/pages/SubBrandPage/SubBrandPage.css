@@ -96,7 +96,7 @@
   line-height: 1.45;
 }
 
-/* Disciplines: one run of mono text, '//' between items */
+/* Disciplines: three on one line, '·' between them */
 .sub-brand-page__disciplines {
   display: flex;
   flex-wrap: wrap;
@@ -112,8 +112,8 @@
 }
 
 .sub-brand-page__disciplines li:not(:last-child)::after {
-  content: '//';
-  margin-inline: 0.6em;
+  content: '·';
+  margin-inline: 0.7em;
   color: var(--color-black);
   opacity: 0.35;
 }

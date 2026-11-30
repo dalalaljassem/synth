@@ -283,7 +283,7 @@ export const projects = [
     status: 'published',
     textTone: 'light',
     background: '#5b4833',
-    logo: { ...logoFor('principale', 'Principale', 1200, 356), tone: 'light' },
+    logo: { ...logoFor('principale', 'Principale', 1200, 400), tone: 'light' },
     description: 
       'Inspired by Italian chiaroscuro, Ombra di Limone transforms PRINCIPALE’s seasonal menu into intimate, painterly still lifes. Dramatic shadows, warm light, and citrus accents turn each dish into a work of art.',
     palette: PRINCIPALE_PALETTE,
@@ -382,7 +382,7 @@ export const projects = [
     status: 'published',
     textTone: 'light',
     background: '#b19e90',
-    logo: { ...logoFor('bunboy', 'Bunboy', 1200, 333), tone: 'light' },
+    logo: { ...logoFor('bunboy', 'Bunboy', 1200, 400), tone: 'light' },
     description: 
       'Bunboy’s playful identity comes to life through oversized toast lettering, glazed cinnamon buns and slow coffee mornings. Warm, crumbly textures and a cheeky mascot keep every frame full of character.',
     palette: BUNBOY_PALETTE,
@@ -418,7 +418,7 @@ export const projects = [
     background: '#22221a',
     logo: logoFor('sprei', 'Sprei', 1200, 483),
     description: 
-      'A moody, painterly campaign for Spréi home fragrances. Each bottle is staged like an old-master still life — fruit, florals, smoke and velvet translating its scent into colour, texture and atmosphere.',
+      'An editorial for Spréi home fragrances. Each bottle is styled like an old-master still life, with fruit, florals, smoke and velvet translating its scent into colour, texture and atmosphere.',
     palette: SPREI_PALETTE,
     slides: buildSlides(
       'sprei',
@@ -518,7 +518,7 @@ export const projects = [
     background: '#6f3a2c',
     logo: { ...logoFor('posture-boutique', 'Posture Boutique', 1200, 476), srcLight: `${PROJECT_IMAGE_ROOT}/posture-boutique/logo-light.png` },
     description: 
-      'A tongue-in-cheek campaign for Posture Boutique — matching sets on a supermarket run, a popsicle melting into the sand and a toaster that’s burnt out — everyday moments that call for comfort, recovery and good posture.',
+      'A campaign built around Posture Boutique’s studio and the comfort it offers: soft matching sets, warm tones and unhurried moments that invite you to slow down, stretch and recover.',
     palette: POSTURE_BOUTIQUE_PALETTE,
     slides: buildSlides(
       'posture-boutique',
@@ -552,7 +552,7 @@ export const projects = [
     background: '#1b1412',
     logo: logoFor('e-studio', 'E Studio', 1200, 1768),
     description: 
-      'A deck of cards for E Studio’s online launch. Each suit blooms into flowers and sculptural paper forms, while red-manicured hands deal out the news: order online now — the official website is live.',
+      'A deck of cards for E Studio’s website launch. Each suit blooms into flowers and sculptural paper forms, while red-manicured hands deal out the news: order online now — the official website is live.',
     palette: E_STUDIO_PALETTE,
     slides: buildSlides(
       'e-studio',
@@ -560,14 +560,76 @@ export const projects = [
       tones(['light', 'light', 'light', 'dark', 'dark', 'dark', 'dark']),
     ),
   },
+  {
+    slug: 'bbt',
+    name: 'Bbt',
+    status: 'published',
+    textTone: 'light',
+    background: '#1a1410',
+    logo: null, // no logo file yet: the name is set in type
+    description:
+      'An independent Halloween visual concept for Bbt. Spooky burgers, scary fries and eerie lighting turn a classic burger run into a treat worth the fright. Dark, playful and seriously craveable.',
+    palette: ['#d4141c', '#0a0a0a', '#e9b04a', '#f3efe8', '#7a1410'],
+    slides: buildSlides('bbt', 4),
+  },
+  {
+    slug: 'good-neighbor',
+    name: 'Good Neighbor',
+    status: 'published',
+    textTone: 'light',
+    background: '#a49b97',
+    logo: null, // no logo file yet: the name is set in type
+    description:
+      'An independent visual concept centred on Good Neighbor’s banana bread. Warm, close-up shots of golden crumbs, thick slices and slow pulls make a simple loaf feel like the best thing in the neighbourhood.',
+    palette: ['#56705a', '#f2c94c', '#6b4a32', '#efece6', '#2f3a30'],
+    slides: buildSlides('good-neighbor', 4),
+  },
+  {
+    slug: 'neighbors',
+    name: 'Neighbors',
+    status: 'published',
+    textTone: 'light',
+    background: '#737b55',
+    logo: null, // no logo file yet: the name is set in type
+    description:
+      'Visuals of Neighbors’ materials, booth setup and seasonal drink. Textured details, the pop-up space and a cozy limited pour show off the brand’s warm, friendly spirit in every frame.',
+    palette: ['#2f6b3a', '#e9e1cc', '#f2a33a', '#7a4b2a', '#1f3a26'],
+    slides: buildSlides('neighbors', 2),
+  },
+  {
+    slug: 'butter-theory',
+    name: 'Butter Theory',
+    status: 'published',
+    textTone: 'light',
+    background: '#d1c1a8',
+    logo: null, // no logo file yet: the name is set in type
+    description:
+      'An independent visual campaign reimagining Butter Theory’s butter as a buttery balancing act. Playful still-life frames of savory textures and spreads, built as a swipe-through carousel.',
+    palette: ['#f3e3a8', '#c98f62', '#e9e2d6', '#8a5a3b', '#3a2b20'],
+    slides: buildSlides('butter-theory', 2),
+  },
+  {
+    slug: 'say-suco',
+    name: 'Say Suco',
+    status: 'published',
+    textTone: 'light',
+    background: '#8f5d67',
+    logo: null, // no logo file yet: the name is set in type
+    description:
+      'Fresh visuals for Say Suco’s two new products. Chilled, vibrant açaí bowls sit next to rich, steaming hot chocolate: a bold contrast of colours and textures for every mood and season.',
+    palette: ['#7e1644', '#e3095e', '#d39d5c', '#efeae7', '#4d0e2a', '#558d3d'],
+    slides: buildSlides('say-suco', 7),
+  },
+  {
+    slug: 'caparica',
+    name: 'Caparica',
+    status: 'published',
+    textTone: 'light',
+    background: '#28150f',
+    logo: null, // no logo file yet: the name is set in type
+    description:
+      'A visual campaign for Caparica’s new choker charms. Close-up, light-catching shots show delicate details and mix-and-match styling, making each charm a small, personal statement piece.',
+    palette: ['#2a160f', '#6b3f2a', '#c9a35a', '#e8e2da', '#8a6a52'],
+    slides: buildSlides('caparica', 7),
+  },
 ];
-
-// Trial of the horizontal gallery (slides move left/right on desktop,
-// scroll down on mobile). Same photos and copy as Marzook.
-const marzook = projects.find((project) => project.slug === 'marzook');
-projects.push({
-  ...marzook,
-  slug: 'project-test',
-  name: 'Project Test',
-  layout: 'horizontal', // 'vertical' (default) | 'horizontal'
-});

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MorseDivider } from '@/components/ui/MorseDivider';
 import { SmartImage } from '@/components/ui/SmartImage';
+import { projectHref } from '@/data/campaigns';
 import './ArchiveSection.css';
 
 /** Horizontally scrolling strip of archive thumbnails. */
@@ -21,7 +22,7 @@ export function ArchiveSection({ label, items, morseCode }) {
             <li key={item.id} className="archive-section__item">
               {item.projectSlug ? (
                 <Link
-                  to={`/projects/${item.projectSlug}`}
+                  to={projectHref(item.projectSlug)}
                   className="archive-section__link"
                   aria-label={item.alt || `View project ${item.projectSlug}`}
                 >

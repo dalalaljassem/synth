@@ -8,25 +8,25 @@
 import { projects } from '@/data/projects';
 
 /** Projects that are not synth.formed clients */
-const NOT_CLIENTS = ['synth', 'project-test'];
+const NOT_CLIENTS = ['synth'];
 
 const CAMPAIGN_TITLES = {
-  marzook: ['Snow', 'Everyday Kuwait', 'Fawazeer', 'Marbella', 'Riyadh Debut', 'Fall', 'Crescent', 'Morning Ritual', 'Summer', 'Holiday', 'Pearl'],
+  marzook: ['Ski spin off', 'Everyday Kuwait', 'Fawazeer', 'Marbella', 'Riyadh Debut', 'Fall', 'Crescent', 'Morning Ritual', 'Summer', 'Holiday', 'Pearl'],
   thuna: ['Eid'],
   'maison-du-chocolatier': ['Nocturne'],
-  neighbourhood: ['City Takeover', 'Football'],
+  neighbourhood: ['City Takeover', 'World Cup X NBRHD'],
   principale: ['Ombra di Limone'],
-  'nice-bun': ['World Cup', 'Summer'],
+  'nice-bun': ['World Cup', 'Coastal Escape'],
   'atyab-al-marshoud': ['Century', 'Marbella Edition'],
   bocado: ['Bold Red'],
   'better-from-scratch': ['Pink World'],
   runch: ['Inside Out'],
   bunboy: ['Toast & Buns'],
-  sprei: ['Still Life'],
-  'garys-matcha': ['Matcha Cat'],
+  sprei: ['Editorial'],
+  'garys-matcha': ['Shades of Matcha'],
   'studio-sweat': ['Stay Spicy', 'The Sculpt Formula', 'House of Cards'],
   'gallerie-by-gigis': ['Precious Objects'],
-  'the-pastry-studio': ['Golden Table', 'Pastry Stand'],
+  'the-pastry-studio': ['Eid Campaign', 'Andalus Market'],
   'while-im-baked': ['Diner Spread'],
   'posture-boutique': ['Everyday Comfort'],
   'oh-g': ['Full Colour'],
@@ -51,7 +51,7 @@ const toSlug = (text) =>
    Texts marked DRAFT are placeholders until the final copy is in. */
 const CAMPAIGNS = {
   marzook: [
-    { title: 'Snow', slides: [1, 2, 3] },
+    { title: 'Ski Spin Off', slides: [1, 2, 3] },
     { title: 'Everyday Kuwait', slides: [4, 5, 6] },
     { title: 'Fawazeer Collection', slides: [7, 8, 9], cover: 'cover-fawazeer' },
     { title: 'Day Off at Marbella', slides: [10, 'marbella-1', 'marbella-2', 'marbella-3', 'marbella-4'] },
@@ -60,9 +60,9 @@ const CAMPAIGNS = {
       slides: [11, 12, 13, 14, 'riyadh-1', { video: 'riyadh-video-1' }, { video: 'riyadh-video-2' }, { video: 'riyadh-video-3' }, { video: 'riyadh-video-4' }, { video: 'riyadh-video-5' }],
     },
     { title: 'Silver Riot', slides: [15, 16, 17, 'silver-riot-1', { video: 'silver-riot-video-1' }, { video: 'silver-riot-video-2' }] },
-    { title: 'Crescent', slides: [18, 19, 20, { video: 'crescent-video' }] },
+    { title: 'Alqamrah Returns', slides: [18, 19, 20, { video: 'crescent-video' }] },
     { title: 'Breakfast at Marzook', slides: [21, 22, 23], cover: 'cover-breakfast' },
-    { title: 'Summer Campaign', slides: [24, 25, 26, 'summer-1', 'summer-2', 'summer-3', 'summer-4', { video: 'summer-video' }] },
+    { title: 'Eid Campaign', slides: [24, 25, 26, 'summer-1', 'summer-2', 'summer-3', 'summer-4', { video: 'summer-video' }] },
     { title: 'Holiday Edit', slides: [27, 28, 29, 'holiday-1', 'holiday-2', 'holiday-3'] },
     { title: 'Pearl Collection', slides: [30, 31, 'pearl-1', 'pearl-2', { video: 'pearl-video-1' }, { video: 'pearl-video-2' }] },
   ],
@@ -107,18 +107,25 @@ const CAMPAIGNS = {
     { title: 'The Sculpt Formula', slides: [7, 8, 9, 10, 11] },
     { title: 'House of Cards', slides: [12, 13, 14, 15], cover: 'cover-house-of-cards' },
   ],
+  bocado: [{ title: 'Bold Red', slides: [1, 2, 3, { video: 'reel-1' }] }],
+  'bbt': [{ title: 'Fright Bites', slides: [1, 2, 3, 4] }],
+  'good-neighbor': [{ title: 'Banana Bread Supremacy', slides: [1, 2, 3, 4] }],
+  'neighbors': [{ title: 'Pull Up a Seat', slides: [1, 2, { video: 'reel-1' }] }],
+  'butter-theory': [{ title: 'A Little Savory Theory', slides: [1, 2] }],
+  'say-suco': [{ title: 'Hot & Cold', slides: [1, 2, 3, 4, 5, 6, 7, { video: 'reel-1' }, { video: 'reel-2' }] }],
+  'caparica': [{ title: 'Charm Maxing', slides: [1, 2, 3, 4, 5, 6, 7, { video: 'reel-1' }, { video: 'reel-2' }, { video: 'reel-3' }] }],
   principale: [{ title: 'Ombra di Limone', slides: [1, 2, 3, 4, 'ombra-1', 'ombra-2', 'ombra-3', 'ombra-4'] }],
 };
 
 /* Landscape covers for clients whose campaigns are still derived from captions */
 const COVERS = {
   'atyab-al-marshoud': { century: 'cover-century', 'marbella-edition': 'cover-marbella-edition' },
-  sprei: { 'still-life': 'cover-still-life' },
-  neighbourhood: { 'city-takeover': 'cover-city-takeover', football: 'cover-football' },
+  sprei: { editorial: 'cover-still-life' },
+  neighbourhood: { 'city-takeover': 'cover-city-takeover', 'world-cup-x-nbrhd': 'cover-football' },
   'oh-g': { 'full-colour': 'cover-full-colour' },
   'e-studio': { 'deck-of-cards': 'cover-deck-of-cards' },
   'better-from-scratch': { 'pink-world': 'cover-pink-world' },
-  'nice-bun': { summer: 'cover-summer' },
+  'nice-bun': { 'coastal-escape': 'cover-summer' },
 };
 
 const imagePath = (slug, name) => `/images/projects/${slug}/${name}.jpg`;
@@ -180,9 +187,20 @@ export function campaignsFor(project) {
   });
 }
 
+/** Where a project lives: clients open their campaigns under /formed */
+export const projectHref = (slug) => (NOT_CLIENTS.includes(slug) ? `/projects/${slug}` : `/formed/${slug}`);
+
+/* Client cards normally show the first slide; these use a cleaner image
+   (e.g. a poster without its white frame) */
+const CARD_COVERS = {};
+
 /** Every published client, in project order */
 export function formedClients() {
   return projects
     .filter((project) => project.status === 'published' && !NOT_CLIENTS.includes(project.slug))
-    .map((project) => ({ ...project, campaigns: campaignsFor(project) }));
+    .map((project) => ({
+      ...project,
+      campaigns: campaignsFor(project),
+      cardImage: CARD_COVERS[project.slug] ? imagePath(project.slug, CARD_COVERS[project.slug]) : project.slides[0].image,
+    }));
 }

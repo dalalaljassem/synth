@@ -3,10 +3,10 @@ import './BrandTape.css';
 
 /* Print on each tape: the brand's logo, then a few of its disciplines */
 const PRINT = {
-  formed: ['art direction', 'motion design', 'ai-generated imagery', 'visual culture'],
-  objects: ['product design', 'furniture design', 'collectible objects', 'functional art'],
-  build: ['spatial design', 'installations', 'exhibition design', 'set design'],
-  systems: ['brand strategy', 'identity systems', 'creative direction', 'visual identity'],
+  formed: ['art direction', 'motion design', 'visual culture'],
+  objects: ['product design', 'furniture design', 'functional art'],
+  build: ['spatial design', 'installations', 'set design'],
+  systems: ['brand strategy', 'identity systems', 'creative direction'],
 };
 
 /**
@@ -25,7 +25,7 @@ export function BrandTape({ name, reverse = false, className = '' }) {
           <span className="brand-tape__words">
             {words.map((word, w) => (
               <span className="brand-tape__small" key={word}>
-                {w > 0 && <span className="brand-tape__sep">//</span>}
+                {w > 0 && <span className="brand-tape__sep" aria-hidden="true">·</span>}
                 {word}
               </span>
             ))}

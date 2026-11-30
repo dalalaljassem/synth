@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { projectHref } from '@/data/campaigns';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Icon } from '@/components/ui/Icon';
 import { SmartImage } from '@/components/ui/SmartImage';
@@ -17,6 +18,7 @@ export function ProjectPage() {
   const project = useAsyncData(() => getProjectBySlug(slug), [slug]);
   const site = useAsyncData(getSiteContent);
 
+  if (projectHref(slug) !== `/projects/${slug}`) return <Navigate to={projectHref(slug)} replace />;
   if (project.status === 'loading' || site.status === 'loading') return null;
   if (!project.data) return <NotFoundPage />;
 

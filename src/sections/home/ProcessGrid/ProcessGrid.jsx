@@ -64,15 +64,14 @@ function Wireframe({ index }) {
     <svg className="process-grid__art" viewBox="0 0 200 224" aria-hidden="true">
       {parts.map((p, i) => {
         const common = {
-          key: i,
           pathLength: 1,
           className: `process-grid__stroke ${p.hidden ? 'is-hidden' : ''}`.trim(),
           style: { '--i': i },
         };
-        if (p.type === 'line') return <line {...common} x1={p.a[0]} y1={p.a[1]} x2={p.b[0]} y2={p.b[1]} />;
-        if (p.type === 'ellipse') return <ellipse {...common} cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} />;
-        if (p.type === 'circle') return <circle {...common} cx={p.cx} cy={p.cy} r={p.r} />;
-        return <path {...common} d={p.d} />;
+        if (p.type === 'line') return <line key={i} {...common} x1={p.a[0]} y1={p.a[1]} x2={p.b[0]} y2={p.b[1]} />;
+        if (p.type === 'ellipse') return <ellipse key={i} {...common} cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} />;
+        if (p.type === 'circle') return <circle key={i} {...common} cx={p.cx} cy={p.cy} r={p.r} />;
+        return <path key={i} {...common} d={p.d} />;
       })}
     </svg>
   );

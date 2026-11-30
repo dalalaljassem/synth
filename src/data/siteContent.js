@@ -157,7 +157,15 @@ export const siteContent = {
     ],
   },
 
-  // What each sub-brand does — shown as a '//' list on its page.
+  // The three shown on each sub-brand page, as one line
+  highlights: {
+    formed: ['art direction', 'motion design', 'ai-generated imagery'],
+    objects: ['product design', 'furniture design', 'collectible objects'],
+    build: ['spatial design', 'immersive environments', 'exhibition design'],
+    systems: ['brand strategy', 'identity systems', 'creative direction'],
+  },
+
+  // Full discipline lists per sub-brand (reference)
   disciplines: {
     formed: ['visual culture', 'experimental media', 'digital storytelling', 'ai-generated imagery', 'visual production', 'creative experimentation', 'motion design', 'art direction', 'editorial campaigns', 'digital experiences', 'visual narratives', '3d visualization', 'conceptual imagery', 'moving images', 'emerging technologies'],
     build: ['spatial design', 'immersive environments', 'installations', 'interior design', 'experiential spaces', 'exhibition design', 'temporary structures', 'spatial storytelling', 'set design', 'pop-up experiences', 'retail environments', 'conceptual spaces', 'material exploration', 'environmental graphics', 'spatial interventions'],
@@ -172,7 +180,7 @@ export const siteContent = {
       name: 'synth.formed',
       accent: '#cdf408',
       art: 'formed',
-      meta: '(20) Clients',
+      meta: '(26) Clients',
       description:
         'Campaigns, identities and imagery. Familiar brands and products, formed into scenes and stories people stop for.',
       showcase: 'home',
@@ -444,6 +452,11 @@ export const siteContent = {
     label: 'Contact',
     heading: 'Let’s make something unexpected',
     audiences: ['New business', 'Collaborators', 'General inquiries'],
+    // contact form messages are emailed here
+    formTo: 'info@thisissynth.com',
+    // Web3Forms access key (get it free at web3forms.com with the address above).
+    // Empty = the form opens the visitor's email app with the message filled in.
+    formKey: 'd8549a77-51d2-434f-9572-a8cf2f06c33c',
     channels: [
       { id: 'email', label: 'info@thisissynth.com', href: 'mailto:info@thisissynth.com' },
       { id: 'instagram', label: '@synth.formed', href: 'https://www.instagram.com/synth.formed/' },

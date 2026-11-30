@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { useTilt } from '@/hooks/useTilt';
 import { formatIndex } from '@/utils/format';
+import { projectHref } from '@/data/campaigns';
 import './ShowcaseCard.css';
 
 /**
@@ -15,7 +16,7 @@ export function ShowcaseCard({ item, index, isDuplicate = false }) {
   return (
     <Link
       ref={ref}
-      to={`/projects/${item.projectSlug}`}
+      to={projectHref(item.projectSlug)}
       className={`showcase-card showcase-card--${item.shape}`}
       style={{ '--reveal-delay': `${index * 60}ms` }}
       data-cursor="View"

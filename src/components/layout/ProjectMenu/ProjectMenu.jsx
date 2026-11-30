@@ -5,6 +5,7 @@ import { useAsyncData } from '@/hooks/useAsyncData';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { getProjectSummaries } from '@/services/contentService';
 import { formatIndex } from '@/utils/format';
+import { projectHref } from '@/data/campaigns';
 import './ProjectMenu.css';
 
 /** Frosted overlay listing every published project. */
@@ -46,6 +47,10 @@ export function ProjectMenu() {
           <NavLink to="/" className="project-menu__home-link" onClick={closeMenu}>
             Home
           </NavLink>
+          {/* opens the inquiry card in the footer contact section */}
+          <a href="/#start-project" className="project-menu__home-link project-menu__start" onClick={closeMenu}>
+            Start a project →
+          </a>
         </div>
 
         <ol className="project-menu__list">
@@ -53,7 +58,7 @@ export function ProjectMenu() {
             <li key={project.slug} className="project-menu__item">
               <NavLink
                 ref={index === 0 ? firstLinkRef : undefined}
-                to={`/projects/${project.slug}`}
+                to={projectHref(project.slug)}
                 className={({ isActive }) =>
                   `project-menu__link ${isActive ? 'is-current' : ''}`.trim()
                 }
