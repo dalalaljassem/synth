@@ -61,17 +61,26 @@ export function SiteHeader({ logo, tags = [], variant = 'page' }) {
               const here = location.pathname.startsWith(type.to);
               return (
                 <li key={type.id}>
-                  <button
-                    type="button"
+                  {/* the word opens the type's page (all its projects); hovering
+                      shows the list. Phones (no hover): first tap opens the list. */}
+                  <Link
+                    to={type.to}
                     className={`site-header__type ${open === type.id ? 'is-open' : ''} ${here ? 'is-here' : ''}`.trim()}
                     style={{ '--type-color': type.color }}
                     aria-expanded={open === type.id}
                     aria-controls="site-header-panel"
                     onMouseEnter={() => canHover() && hoverOpen(type.id)}
-                    onClick={() => setOpen(open === type.id ? null : type.id)}
+                    onClick={(event) => {
+                      if (canHover()) {
+                        setOpen(null);
+                        return;
+                      }
+                      event.preventDefault();
+                      setOpen(open === type.id ? null : type.id);
+                    }}
                   >
                     {type.label}
-                  </button>
+                  </Link>
                 </li>
               );
             })}

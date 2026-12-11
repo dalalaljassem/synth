@@ -5,7 +5,7 @@ import { SynthMark } from '@/components/ui/SynthMark';
 import { ArtDrawing } from '@/components/art';
 import { Icon } from '@/components/ui/Icon';
 import { ShowcaseSection } from '@/sections/home/ShowcaseSection';
-import { ObjectField } from '@/sections/objects/ObjectField';
+import { ObjectTurntable } from '@/sections/objects/ObjectTurntable';
 import { ClientGrid } from '@/sections/formed/ClientGrid';
 import { BuildProject } from '@/sections/build/BuildProject';
 import { ContactSection } from '@/sections/home/ContactSection';
@@ -83,7 +83,7 @@ export function SubBrandPage({ brand }) {
         ) : sub.clients ? (
           <ClientGrid />
         ) : sub.field ? (
-          <ObjectField {...sub.field} />
+          <ObjectTurntable {...sub.field} />
         ) : (
           <ShowcaseSection morseCode={content.morseCode} {...showcase} />
         )}

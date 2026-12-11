@@ -18,7 +18,7 @@ const ORDER = Array.from({ length: SPOTS }, (_, k) => k).sort((a, b) => rand(a, 
  * The open object: a large view plus thumbnails of its variations
  * (cut-out first, then the brand inspiration and material board).
  */
-function PanelGallery({ item }) {
+export function PanelGallery({ item }) {
   // gallery entries: an image path, or { video, poster } for a looping clip
   const shots = (item.gallery?.length ? item.gallery : [item.image]).map((s) =>
     typeof s === 'string' ? { src: s } : { src: s.poster, video: s.video, thumb: s.thumb ?? s.poster },

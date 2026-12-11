@@ -6,6 +6,20 @@
   height: auto;
 }
 
+/* no axis lines on formed and build (formed's dot shares the axis group, so
+   only its line is hidden) */
+.art-drawing--formed [data-part='Layer_8'] > line,
+.art-drawing--build [data-part='Layer_7'],
+.art-drawing--build [data-part='Layer_8'] {
+  display: none;
+}
+
+/* objects: a little smaller than the others */
+.art-drawing--objects {
+  width: 78%;
+  margin-inline: auto;
+}
+
 /* moving layers may drift a little past the frame */
 .art-drawing__svg svg {
   overflow: visible;
@@ -16,7 +30,7 @@
   transform-origin: center;
 }
 
-/* shared: the coloured dot breathes, dashed lines run */
+/* shared: the coloured dot floats up and down, dashed lines run */
 .art-drawing [data-part='circle'],
 .art-drawing--objects [data-part='Layer_2'],
 .art-drawing--build [data-part='Layer_2'],
@@ -84,8 +98,8 @@
 }
 
 @keyframes art-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.12); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
 @keyframes art-dash {
