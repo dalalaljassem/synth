@@ -1,0 +1,230 @@
+/* synth.build project: render + giant name, then video | facts. Sharp corners. */
+.build-project {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Hero render ---- */
+.build-project__hero {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #1b1b1b;
+  color: var(--color-white);
+}
+
+.build-project__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 700ms var(--ease-out), transform 1400ms var(--ease-out);
+}
+
+.build-project__image.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* keeps the white type readable on bright skies and pale floors */
+.build-project__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 38%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 32%);
+  pointer-events: none;
+}
+
+.build-project__name {
+  position: absolute;
+  top: 4cqw;
+  left: 3cqw;
+  right: 3cqw;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15cqw;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.build-project__lede {
+  position: absolute;
+  left: 3cqw;
+  bottom: 4cqw;
+  max-width: min(36rem, 80cqw);
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.35;
+}
+
+.build-project__count {
+  position: absolute;
+  right: 3cqw;
+  bottom: 4cqw;
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+}
+
+/* ---- Panels ---- */
+.build-project__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.build-project__drawing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  background: #000000;
+}
+
+.build-project__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.build-project__facts {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-7);
+  padding: var(--space-6) var(--space-5);
+  background: #efedea;
+  color: var(--color-black);
+}
+
+.build-project__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.build-project__stat dt {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-caption);
+  color: #4a4a4a;
+}
+
+.build-project__stat dd {
+  margin: 0;
+  font-size: clamp(1.35rem, 0.6rem + 2.6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.build-project__nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.build-project__arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.build-project__arrows button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.build-project__arrows button:hover {
+  background: var(--accent, var(--color-build));
+  color: var(--color-white);
+}
+
+.build-project__view {
+  margin: 0;
+  justify-self: end;
+  max-width: 12ch;
+  font-size: var(--text-body);
+  line-height: 1.15;
+  text-align: right;
+}
+
+.build-project__thumbs {
+  display: flex;
+}
+
+.build-project__thumb {
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 2px solid #efedea;
+  border-radius: 50%;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+
+.build-project__thumb + .build-project__thumb {
+  margin-left: -0.9rem;
+}
+
+.build-project__thumb.is-current {
+  position: relative;
+  z-index: 1;
+}
+
+.build-project__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .build-project__hero {
+    aspect-ratio: 16 / 8;
+  }
+
+  .build-project__name {
+    font-size: 17cqw;
+  }
+
+  .build-project__panels {
+    grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+  }
+
+  .build-project__drawing {
+    aspect-ratio: 4 / 5;
+  }
+
+  .build-project__facts {
+    padding: var(--space-7) var(--space-7) var(--space-6);
+  }
+
+  .build-project__thumb {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-project__image {
+    transition: none;
+  }
+}

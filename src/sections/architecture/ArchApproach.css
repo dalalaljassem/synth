@@ -1,0 +1,108 @@
+.arch-approach {
+  background: var(--arch-paper);
+}
+
+.arch-approach__track {
+  position: relative;
+  height: 260vh;
+}
+
+.arch-approach__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  height: 100svh;
+  overflow: hidden;
+}
+
+.arch-approach__we {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+  align-self: center;
+  margin: 0 0 0 -0.6vw;
+  font-size: 22vw;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  transform: translateX(calc((1 - min(1, var(--p, 0) * 4)) * -12vw));
+}
+
+.arch-approach__label {
+  grid-column: 4;
+  grid-row: 1;
+  align-self: center;
+  margin: 0 0 0 0.75rem;
+  font-size: 0.7rem;
+}
+
+.arch-approach__verbs {
+  grid-column: 5 / -1;
+  grid-row: 1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: min(11.5vw, 22svh);
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+}
+
+.arch-approach__verbs span {
+  margin-left: calc(var(--i) * 2.5vw);
+  white-space: nowrap;
+  opacity: clamp(0, calc(var(--p, 0) * (var(--n) + 1) - var(--i)), 1);
+  transform: translateX(calc((1 - clamp(0, calc(var(--p, 0) * (var(--n) + 1) - var(--i)), 1)) * 40vw));
+}
+
+.arch-approach__copy {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  padding: 16vh 0 24vh;
+}
+
+.arch-approach__headline {
+  grid-column: 5 / span 3;
+  margin: 0 0 1.5rem;
+  max-width: 16em;
+  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.arch-approach__intro {
+  grid-column: 5 / span 2;
+  margin: 0;
+  max-width: 22rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: #4a4a4a;
+}
+
+@media (max-width: 47.99rem) {
+  .arch-approach__stage {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 1rem;
+  }
+
+  .arch-approach__we,
+  .arch-approach__label,
+  .arch-approach__verbs {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .arch-approach__we { font-size: 34vw; }
+  .arch-approach__label { margin: 0 1rem; }
+  .arch-approach__verbs { font-size: 19vw; padding-left: 1rem; }
+
+  .arch-approach__copy {
+    grid-template-columns: 1fr;
+    padding: 10vh 1rem 16vh;
+  }
+
+  .arch-approach__headline,
+  .arch-approach__intro {
+    grid-column: 1;
+  }
+}

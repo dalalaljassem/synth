@@ -101,8 +101,12 @@ function Field({ n, title, hint, error, children }) {
   );
 }
 
-export function ContactForm({ to, accessKey }) {
-  const [values, setValues] = useState(EMPTY);
+export function ContactForm({ to, accessKey, initialDivision }) {
+  // ?division=build (from the contact track list) arrives already picked
+  const [values, setValues] = useState(() => ({
+    ...EMPTY,
+    division: DIVISIONS.some((d) => d.id === initialDivision) ? initialDivision : '',
+  }));
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | error | sent
   const [sent, setSent] = useState(null);

@@ -1,0 +1,102 @@
+/* /architecture: monochrome, Helvetica, 8-column grid */
+.arch {
+  --arch-ink: #0f0f0f;
+  --arch-paper: #f0f0f0;
+  --arch-dark: #0e0e0e;
+  --arch-gray: #8a8a8a;
+  --arch-nav-h: 2.6rem;
+  --arch-word-h: 15.6vw;
+  position: relative;
+  background: var(--arch-paper);
+  color: var(--arch-ink);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.arch ::selection {
+  background: var(--arch-ink);
+  color: var(--arch-paper);
+}
+
+html.arch-mode {
+  scroll-behavior: auto;
+  background: #f0f0f0;
+}
+
+.arch__loop {
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* ---- fixed column lines ---- */
+.arch-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.arch-lines__v,
+.arch-lines__h {
+  position: absolute;
+  background: rgba(240, 240, 240, 0.14);
+}
+
+.arch-lines__v { top: 0; bottom: 0; width: 1px; }
+.arch-lines__v--1 { left: 12.5%; }
+.arch-lines__v--2 { left: 50%; }
+.arch-lines__h { left: 0; right: 0; top: 50%; height: 1px; }
+
+/* ---- invert switch ---- */
+.arch-invert {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.6rem;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f0f0f0;
+  mix-blend-mode: difference;
+  font: inherit;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.arch-invert__dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+html.arch-inverted {
+  filter: invert(1);
+}
+
+html.arch-inverted .arch img,
+html.arch-inverted .arch video {
+  filter: invert(1);
+}
+
+@media (max-width: 47.99rem) {
+  .arch {
+    --arch-word-h: 15.6vw;
+  }
+
+  .arch-lines__v--1 { left: 25%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch *,
+  .arch *::before,
+  .arch *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

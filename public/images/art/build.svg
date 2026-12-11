@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="12 98 572 656">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5 {
+        stroke-miterlimit: 10;
+      }
+
+      .st0, .st2, .st4, .st5 {
+        fill: none;
+      }
+
+      .st0, .st5 {
+        stroke: #121212;
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+
+      .st1, .st2, .st3, .st4 {
+        stroke: #231f20;
+      }
+
+      .st2 {
+        stroke-dasharray: 10.05 10.05;
+      }
+
+      .st6 {
+        opacity: .23;
+      }
+
+      .st3, .st7 {
+        fill: #009c96;
+      }
+
+      .st3, .st5 {
+        stroke-dasharray: 10;
+      }
+
+      .st8 {
+        display: none;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1" class="st8">
+    
+  </g>
+  <g id="left">
+    <path class="st0" d="M253.36,148.75"/>
+    <path class="st0" d="M38.18,259.13"/>
+    <path class="st0" d="M30.3,253.66"/>
+    <path class="st0" d="M25.73,250.48"/>
+    <polyline class="st0" points="41.84 702.58 21.93 695.73 19.53 252.31 41.09 258.19"/>
+    <polygon class="st0" points="237.69 581.23 238.05 148.51 41.07 258.63 41.07 701.72 237.69 581.23"/>
+    <polyline class="st0" points="19.53 251.72 216.51 142.63 238.05 148.51"/>
+    <path class="st0" d="M237.69,579.47"/>
+    <path class="st0" d="M21.93,695.73"/>
+    <polyline class="st5" points="21.93 695.73 220.01 576.06 237.69 579.47"/>
+    <path class="st0" d="M337.1,577.81"/>
+  </g>
+  <g id="right">
+    <path class="st0" d="M307.22,269.98"/>
+    <path class="st0" d="M315.09,264.51"/>
+    <path class="st0" d="M319.66,261.34"/>
+    <polyline class="st0" points="553.88 702.15 573.8 695.31 576.19 251.88 554.63 257.76"/>
+    <polygon class="st0" points="358.03 580.81 357.67 148.09 554.65 258.2 554.65 701.3 358.03 580.81"/>
+    <polyline class="st0" points="576.19 251.72 379.21 142.63 357.67 148.51"/>
+    <polyline class="st5" points="573.8 695.31 375.71 575.64 358.03 579.04"/>
+  </g>
+  <g id="Layer_6">
+    <polygon class="st1" points="237.97 271.51 554.26 447.43 351.34 562.58 41.24 385.59 237.97 271.51"/>
+    <polyline class="st1" points="41.07 386.5 41.07 401.74 351 579.47 351 562.18 41.07 386.32 41.07 386.5"/>
+    <polygon class="st1" points="554.65 447.78 554.65 460.24 351.51 579.47 351.51 562.18 554.65 447.78"/>
+  </g>
+  <g id="Layer_7">
+    <g>
+      <line class="st7" x1="25.03" y1="419.29" x2="567.58" y2="422.6"/>
+      <g>
+        <line class="st4" x1="25.03" y1="419.29" x2="30.03" y2="419.32"/>
+        <line class="st2" x1="40.07" y1="419.38" x2="557.55" y2="422.54"/>
+        <line class="st4" x1="562.58" y1="422.57" x2="567.58" y2="422.6"/>
+      </g>
+    </g>
+  </g>
+  <g id="Layer_8">
+    <line class="st3" x1="293.81" y1="109.98" x2="296.3" y2="740.83"/>
+  </g>
+  <g id="Layer_2">
+    <circle class="st7" cx="296.3" cy="422.94" r="52.09"/>
+  </g>
+</svg>

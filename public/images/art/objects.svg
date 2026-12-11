@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="12 98 572 656">
+  <defs>
+    <style>
+      .st0 {
+        stroke-dasharray: 10;
+      }
+
+      .st0, .st1, .st2 {
+        stroke: #231f20;
+        stroke-miterlimit: 10;
+      }
+
+      .st0, .st2 {
+        fill: none;
+      }
+
+      .st3 {
+        opacity: .14;
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+
+      .st4 {
+        display: none;
+      }
+
+      .st5 {
+        fill: #e63a34;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1" class="st4">
+    
+  </g>
+  <g id="Layer_5">
+    <ellipse class="st2" cx="295.57" cy="583.08" rx="209.82" ry="49.15"/>
+    <path class="st2" d="M114.58,607.35"/>
+    <path class="st2" d="M101.77,613.36"/>
+    <path class="st2" d="M88.8,623.83"/>
+    <path class="st2" d="M86.69,627.55"/>
+    <path class="st2" d="M87.63,673.17"/>
+    <path class="st2" d="M505.39,678.13c-8,25.43-98.63,45.49-209.25,45.49s-209.82-22.01-209.82-49.15"/>
+    <path class="st2" d="M506.47,679.21"/>
+    <path class="st2" d="M461.43,472.19"/>
+    <path class="st2" d="M466.24,603.64"/>
+    <path class="st2" d="M444.55,597.62"/>
+    <path class="st2" d="M436.89,595.9"/>
+    <path class="st2" d="M426.18,593.77"/>
+    <path class="st2" d="M366.18,584.05"/>
+    <path class="st2" d="M358.29,583.06"/>
+    <path class="st2" d="M355.09,582.68"/>
+    <path class="st2" d="M353.29,582.48"/>
+    <path class="st2" d="M245.27,577.85"/>
+    <path class="st2" d="M115.77,606.88"/>
+    <line class="st2" x1="86.85" y1="588.25" x2="86.32" y2="675.13"/>
+    <line class="st2" x1="505.39" y1="678.5" x2="505.39" y2="583.77"/>
+    <path class="st2" d="M87.63,673.17"/>
+  </g>
+  <g id="Layer_4">
+    <polygon class="st1" points="296.62 282.52 539.98 414.25 296.62 544.77 52.23 413.65 296.62 282.52"/>
+    <polygon class="st1" points="296.62 544.77 296.62 549.5 296.11 560.13 539.98 429.92 539.98 414.25 296.62 544.77"/>
+    <polyline class="st1" points="52.23 425.67 52.23 413.65 296.62 544.77 296.11 560.13 52.23 425.67 52.23 418.37"/>
+  </g>
+  <g id="Layer_2">
+    <circle class="st5" cx="297.64" cy="387.36" r="52.09"/>
+  </g>
+  <g id="Layer_3">
+    <polygon class="st1" points="297.5 108.17 539.98 298.55 52.23 298.55 297.5 108.17"/>
+    <rect class="st1" x="52.23" y="298.55" width="487.76" height="17.43"/>
+    <polyline class="st0" points="52.23 315.98 295.57 128.77 539.98 315.98"/>
+    <path class="st0" d="M89.94,670.34c28.7-14.12,107.85-24.27,201.01-24.27,117.37,0,212.52,16.11,212.52,35.98"/>
+    <path class="st0" d="M95.02,671.45"/>
+    <path class="st0" d="M493.1,698.59"/>
+  </g>
+</svg>

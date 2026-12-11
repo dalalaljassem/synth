@@ -1,0 +1,79 @@
+.arch-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--arch-paper);
+  color: var(--arch-ink);
+  transition: opacity 500ms ease 650ms, visibility 0s linear 1150ms;
+}
+
+.arch-loader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.arch-loader__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3.25rem;
+  margin-top: -1.625rem;
+  display: grid;
+  place-items: center;
+  background: var(--arch-dark);
+  color: var(--arch-paper);
+  transform-origin: 50% 50%;
+  transition: transform 700ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.arch-loader.is-leaving .arch-loader__band {
+  transform: scaleY(40);
+}
+
+.arch-loader__words {
+  display: flex;
+  gap: 0.35em;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.arch-loader__words span {
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.arch-loader__words span.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.arch-loader.is-leaving .arch-loader__words {
+  opacity: 0;
+}
+
+.arch-loader__top,
+.arch-loader__bottom,
+.arch-loader__pct {
+  position: absolute;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.arch-loader__top {
+  top: calc(50% - 4rem);
+}
+
+.arch-loader__bottom {
+  top: calc(50% + 3rem);
+  color: var(--arch-gray);
+}
+
+.arch-loader__pct {
+  left: 0.75rem;
+  bottom: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}

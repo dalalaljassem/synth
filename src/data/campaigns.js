@@ -108,7 +108,7 @@ const CAMPAIGNS = {
     { title: 'House of Cards', slides: [12, 13, 14, 15], cover: 'cover-house-of-cards' },
   ],
   bocado: [{ title: 'Bold Red', slides: [1, 2, 3, { video: 'reel-1' }] }],
-  'bbt': [{ title: 'Fright Bites', slides: [1, 2, 3, 4] }],
+  'bbt': [{ title: 'Fright Bites', slides: [1, 2, 3, 4], cover: 'slide-04' }],
   'good-neighbor': [{ title: 'Banana Bread Supremacy', slides: [1, 2, 3, 4] }],
   'neighbors': [{ title: 'Pull Up a Seat', slides: [1, 2, { video: 'reel-1' }] }],
   'butter-theory': [{ title: 'A Little Savory Theory', slides: [1, 2] }],
@@ -192,7 +192,7 @@ export const projectHref = (slug) => (NOT_CLIENTS.includes(slug) ? `/projects/${
 
 /* Client cards normally show the first slide; these use a cleaner image
    (e.g. a poster without its white frame) */
-const CARD_COVERS = {};
+const CARD_COVERS = { bbt: 'slide-04' };
 
 /** Every published client, in project order */
 export function formedClients() {

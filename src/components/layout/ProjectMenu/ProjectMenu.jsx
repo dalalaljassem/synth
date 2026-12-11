@@ -47,7 +47,7 @@ export function ProjectMenu() {
           <NavLink to="/" className="project-menu__home-link" onClick={closeMenu}>
             Home
           </NavLink>
-          {/* opens the inquiry card in the footer contact section */}
+          {/* opens the start-a-project step in the contact section */}
           <a href="/#start-project" className="project-menu__home-link project-menu__start" onClick={closeMenu}>
             Start a project →
           </a>

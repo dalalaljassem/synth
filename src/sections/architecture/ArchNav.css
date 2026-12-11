@@ -1,0 +1,132 @@
+.arch-nav {
+  position: relative;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: start;
+  height: var(--arch-nav-h);
+  color: #f0f0f0;
+  mix-blend-mode: difference;
+  font-size: 0.8rem;
+}
+
+.arch-nav--live {
+  position: sticky;
+  top: 0;
+}
+
+.arch-nav__plus {
+  grid-column: 1;
+  width: 2.5rem;
+  height: var(--arch-nav-h);
+  padding: 0 0 0 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.arch-nav__plus svg {
+  display: block;
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: currentColor;
+}
+
+.arch-nav__menu {
+  display: none;
+}
+
+.arch-nav__list {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arch-nav__item {
+  position: relative;
+  grid-column: var(--col) / span var(--span);
+  grid-row: 1;
+  height: var(--arch-nav-h);
+}
+
+.arch-nav__item a {
+  display: inline-block;
+  padding-top: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.arch-nav__tick {
+  position: absolute;
+  left: 0;
+  bottom: 0.3rem;
+  width: 1px;
+  height: 0.4rem;
+  background: currentColor;
+}
+
+.arch-nav__line {
+  position: absolute;
+  left: 0;
+  bottom: 0.3rem;
+  width: calc(var(--np, 0) * 100%);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+@media (max-width: 47.99rem) {
+  .arch-nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .arch-nav__menu {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    height: var(--arch-nav-h);
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .arch-nav__list {
+    display: none;
+  }
+
+  .arch-nav.is-open {
+    mix-blend-mode: normal;
+    color: var(--arch-paper);
+  }
+
+  .arch-nav.is-open .arch-nav__list {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1.25rem;
+    background: var(--arch-dark);
+  }
+
+  .arch-nav.is-open .arch-nav__item {
+    height: auto;
+  }
+
+  .arch-nav.is-open .arch-nav__item a {
+    font-size: 2.4rem;
+    letter-spacing: -0.04em;
+  }
+
+  .arch-nav.is-open .arch-nav__tick,
+  .arch-nav.is-open .arch-nav__line {
+    display: none;
+  }
+}

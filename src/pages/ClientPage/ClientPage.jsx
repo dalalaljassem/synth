@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ProjectBrand } from '@/components/project/ProjectBrand';
 import { SmartImage } from '@/components/ui/SmartImage';
+import { Icon } from '@/components/ui/Icon';
 import { ContactSection } from '@/sections/home/ContactSection';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { useAsyncData } from '@/hooks/useAsyncData';
@@ -10,6 +11,7 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { getFormedClient, getSiteContent } from '@/services/contentService';
 import '@/pages/SubBrandPage/SubBrandPage.css';
 import '@/sections/formed/ClientGrid/ClientGrid.css';
+import '@/pages/ProjectPage/ProjectPage.css';
 import './ClientPage.css';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -103,6 +105,12 @@ export function ClientPage() {
           </div>
         </div>
       </main>
+
+      {/* glass back pill, same as on a campaign page: one level up */}
+      <Link className="project-page__back project-page__back--fixed" to="/formed">
+        <Icon name="arrow-left" />
+        <span className="visually-hidden">All synth.formed clients</span>
+      </Link>
     </div>
   );
 }

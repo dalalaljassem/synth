@@ -19,35 +19,54 @@ const ORDER = Array.from({ length: SPOTS }, (_, k) => k).sort((a, b) => rand(a, 
  * (cut-out first, then the brand inspiration and material board).
  */
 function PanelGallery({ item }) {
-  const shots = item.gallery?.length ? item.gallery : [item.image];
+  // gallery entries: an image path, or { video, poster } for a looping clip
+  const shots = (item.gallery?.length ? item.gallery : [item.image]).map((s) =>
+    typeof s === 'string' ? { src: s } : { src: s.poster, video: s.video, thumb: s.thumb ?? s.poster },
+  );
   const [index, setIndex] = useState(0);
   // no-background images (the object itself, plus any listed in item.cutouts)
-  const isCutout = (src, i) => i === 0 || (item.cutouts ?? []).includes(src);
+  const isCutout = (shot, i) => !shot.video && (i === 0 || (item.cutouts ?? []).includes(shot.src));
+  const shot = shots[index];
   return (
     <div className="object-field__panel-art">
       {shots.length > 1 && (
         <div className="object-field__thumbs" role="tablist" aria-label={`${item.name} images`}>
-          {shots.map((src, i) => (
+          {shots.map((s, i) => (
             <button
-              key={src}
+              key={s.video ?? s.src}
               type="button"
               role="tab"
               aria-selected={i === index}
-              className={`object-field__thumb ${i === index ? 'is-active' : ''} ${isCutout(src, i) ? 'is-cutout' : ''}`.trim()}
+              aria-label={s.video ? `Video ${i + 1}` : undefined}
+              className={`object-field__thumb ${i === index ? 'is-active' : ''} ${isCutout(s, i) ? 'is-cutout' : ''} ${s.video ? 'is-video' : ''}`.trim()}
               onClick={() => setIndex(i)}
             >
-              <img src={src} alt="" loading="lazy" />
+              <img src={s.thumb ?? s.src} alt="" loading="lazy" />
             </button>
           ))}
         </div>
       )}
       <div className="object-field__shot">
-        <img
-          key={shots[index]}
-          src={shots[index]}
-          alt={index === 0 ? item.name : `${item.name}, image ${index + 1}`}
-          className={isCutout(shots[index], index) ? 'is-cutout' : 'is-photo'}
-        />
+        {shot.video ? (
+          <video
+            key={shot.video}
+            src={shot.video}
+            poster={shot.src}
+            className="is-photo"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-label={`${item.name}, video`}
+          />
+        ) : (
+          <img
+            key={shot.src}
+            src={shot.src}
+            alt={index === 0 ? item.name : `${item.name}, image ${index + 1}`}
+            className={isCutout(shot, index) ? 'is-cutout' : 'is-photo'}
+          />
+        )}
       </div>
     </div>
   );

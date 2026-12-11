@@ -1,0 +1,42 @@
+.arch-tunnel {
+  position: relative;
+  height: 320vh;
+  background: var(--arch-dark);
+}
+
+.arch-tunnel__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 520px;
+  background: radial-gradient(ellipse at 50% 50%, #1a1a1a 0%, var(--arch-dark) 70%);
+}
+
+.arch-tunnel__frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78vw;
+  height: 82svh;
+  border: 1px solid rgba(240, 240, 240, 0.12);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+.arch-tunnel__frame:nth-child(3n) {
+  border-color: rgba(240, 240, 240, 0.22);
+}
+
+/* the doorway: paper-coloured, it grows until it is the whole screen */
+.arch-tunnel__door {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100vw;
+  height: 100svh;
+  background: var(--arch-paper);
+  transform: translate(-50%, -50%) scale(0.06);
+  will-change: transform;
+}

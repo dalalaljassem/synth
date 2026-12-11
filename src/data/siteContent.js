@@ -152,7 +152,7 @@ export const siteContent = {
     items: [
       { id: 'formed', name: 'synth.formed', meta: '21', color: '#cdf408', status: 'live', href: '/formed', note: 'This record is under right of synth. Kuwait City, Kuwait' },
       { id: 'objects', name: 'synth.objects', meta: '01', color: '#e8502a', status: 'live', href: '/objects', note: 'Objects pressed by synth. Now playing: Studio Sweat' },
-      { id: 'build', name: 'synth.build', meta: 'WIP', color: '#028985', status: 'wip', note: 'Currently in the studio. Release date to be announced' },
+      { id: 'build', name: 'synth.build', meta: '01', color: '#028985', status: 'live', href: '/build', note: 'Built by synth. Now playing: the café pavilion' },
       { id: 'systems', name: 'synth.systems', meta: 'WIP', color: '#744dc8', status: 'wip', note: 'Currently in the studio. Release date to be announced' },
     ],
   },
@@ -185,6 +185,37 @@ export const siteContent = {
         'Campaigns, identities and imagery. Familiar brands and products, formed into scenes and stories people stop for.',
       showcase: 'home',
       clients: true, // show the client cards instead of the bento
+    },
+    build: {
+      name: 'synth.build',
+      accent: '#028985',
+      art: 'formed',
+      meta: '(01) Project',
+      description:
+        'Spaces and structures built from research: interiors, retail and installations that make a brand physical.',
+      // Project shown on the page: renders in /images/build/<slug>/, video in /videos/build/
+      // DRAFT: project name, facts and description are placeholders until the final copy is in
+      project: {
+        name: 'The Café Pavilion',
+        title: 'Pavilion',
+        description:
+          'An open-air café under a mirrored canopy: fluted glass, chrome rails and burl-wood seating set among palms, built around the ritual of slowing down for coffee.',
+        facts: [
+          { label: 'Program', value: 'Café' },
+          { label: 'Status', value: 'Concept' },
+          { label: 'Year', value: '2026' },
+        ],
+        video: '/videos/build/kiosk-artwork.mp4',
+        poster: '/images/build/kiosk/artwork-poster.webp',
+        views: [
+          { label: 'Front elevation', image: '/images/build/kiosk/front.webp', thumb: '/images/build/kiosk/front-thumb.webp' },
+          { label: 'Exterior perspective', image: '/images/build/kiosk/exterior.webp', thumb: '/images/build/kiosk/exterior-thumb.webp' },
+          { label: 'Seating detail', image: '/images/build/kiosk/close-up-1.webp', thumb: '/images/build/kiosk/close-up-1-thumb.webp', focus: '50% 60%' },
+          { label: 'Counter detail', image: '/images/build/kiosk/close-up-2.webp', thumb: '/images/build/kiosk/close-up-2-thumb.webp', focus: '50% 45%' },
+          { label: 'Seating close-up', image: '/images/build/kiosk/close-up-3.webp', thumb: '/images/build/kiosk/close-up-3-thumb.webp', focus: '50% 55%' },
+          { label: 'Table from above', image: '/images/build/kiosk/axon.webp', thumb: '/images/build/kiosk/axon-thumb.webp', focus: '50% 40%' },
+        ],
+      },
     },
     objects: {
       name: 'synth.objects',
@@ -220,6 +251,17 @@ export const siteContent = {
             thumb: '/images/objects/solitaire-playing-cards-sm.webp',
             gallery: [
               '/images/objects/solitaire-playing-cards.webp',
+              '/images/objects/cards/cover-hard-launch.webp',
+              '/images/objects/cards/royal-card-hard-launch.webp',
+              '/images/objects/cards/card-hard-launch.webp',
+              '/images/objects/cards/card-soft-launch.webp',
+              { video: '/videos/objects/cards/joker.mp4', poster: '/images/objects/cards/joker-poster.webp', thumb: '/images/objects/cards/joker-poster-sm.webp' },
+              { video: '/videos/objects/cards/pyramid.mp4', poster: '/images/objects/cards/pyramid-poster.webp', thumb: '/images/objects/cards/pyramid-poster-sm.webp' },
+              { video: '/videos/objects/cards/pyramid-reversed.mp4', poster: '/images/objects/cards/pyramid-reversed-poster.webp', thumb: '/images/objects/cards/pyramid-reversed-poster-sm.webp' },
+              { video: '/videos/objects/cards/fan.mp4', poster: '/images/objects/cards/fan-poster.webp', thumb: '/images/objects/cards/fan-poster-sm.webp' },
+              { video: '/videos/objects/cards/floating-1.mp4', poster: '/images/objects/cards/floating-1-poster.webp', thumb: '/images/objects/cards/floating-1-poster-sm.webp' },
+              { video: '/videos/objects/cards/floating-2.mp4', poster: '/images/objects/cards/floating-2-poster.webp', thumb: '/images/objects/cards/floating-2-poster-sm.webp' },
+              { video: '/videos/objects/cards/cards-lines.mp4', poster: '/images/objects/cards/cards-lines-poster.webp', thumb: '/images/objects/cards/cards-lines-poster-sm.webp' },
             ],
             description: 'A sculptural house of cards inspired by Studio Sweat’s fitness identity, reimagining playing card graphics through workout-inspired motifs, rich red surfaces, and metallic detailing.',
           },
@@ -458,10 +500,9 @@ export const siteContent = {
     // Empty = the form opens the visitor's email app with the message filled in.
     formKey: 'd8549a77-51d2-434f-9572-a8cf2f06c33c',
     channels: [
-      { id: 'email', label: 'info@thisissynth.com', href: 'mailto:info@thisissynth.com' },
-      { id: 'instagram', label: '@synth.formed', href: 'https://www.instagram.com/synth.formed/' },
-      // TODO: replace placeholder number from the prototype.
-      { id: 'phone', label: '+965 99980709', href: 'tel:+96599980709' },
+      { id: 'email', name: 'Email', label: 'info@thisissynth.com', href: 'mailto:info@thisissynth.com' },
+      { id: 'whatsapp', name: 'WhatsApp', label: '+965 9998 0709', href: 'https://wa.me/96599980709' },
+      { id: 'instagram', name: 'Instagram', label: '@synth.formed', href: 'https://instagram.com/synth.formed' },
     ],
   },
 };

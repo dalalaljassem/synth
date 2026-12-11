@@ -544,3 +544,408 @@
 .contact-card.is-open .visitor-pass {
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 18px 30px rgba(0, 0, 0, 0.14);
 }
+
+/* ---- contact: phone layout (one column under 768px) ---- */
+@media (max-width: 47.99rem) {
+  .contact-card {
+    padding: var(--space-6) 1.5rem; /* 24px sides */
+  }
+
+  .contact-card__lede {
+    font-size: 1rem;
+  }
+
+  /* 16px+ so iOS Safari doesn't zoom into the field */
+  .contact-form__input {
+    font-size: 1rem;
+  }
+
+  .contact-form__q legend {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  /* answers: an even two-column grid of full-width chips */
+  .contact-form__chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-form__chip {
+    min-height: 3.5rem; /* 56px tap target */
+    padding: 0 0.75rem;
+    line-height: 1.2;
+  }
+
+  .contact-form__steps {
+    gap: var(--space-4);
+  }
+
+  .contact-form__send,
+  .contact-form__send--ghost {
+    width: 100%;
+    min-height: 3.5rem;
+    margin-left: 0;
+  }
+
+  .contact-card__close {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  /* email / instagram / phone: one labelled row each */
+  .contact-section__channels {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-section__channel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.5rem;
+    border-top: 1px solid currentColor;
+    text-decoration: none;
+  }
+
+  .contact-section__channel:last-child {
+    border-bottom: 1px solid currentColor;
+  }
+
+  .contact-section__channel::before {
+    content: 'Contact';
+    opacity: 0.55;
+  }
+
+  .contact-section__channel[href^='mailto']::before { content: 'Email'; }
+  .contact-section__channel[href*='instagram']::before { content: 'Instagram'; }
+  .contact-section__channel[href^='tel']::before,
+  .contact-section__channel[href*='wa.me']::before { content: 'Phone'; }
+
+  .contact-section__channel::after {
+    content: '\2197';
+    margin-left: auto;
+  }
+}
+
+/* touch screens: no hover tint left behind after a tap */
+@media (hover: none) {
+  .contact-form__chip:hover,
+  .contact-card.is-open .contact-form__chip:not(.is-on):hover {
+    background: transparent;
+  }
+
+  .contact-card.is-open .contact-form__send:hover:not(:disabled) {
+    background: var(--color-lime);
+    color: var(--color-black);
+  }
+
+  .contact-card.is-open .contact-form__send--ghost:hover:not(:disabled) {
+    background: transparent;
+  }
+}
+
+/* =====================================================================
+   Contact section, option A "calm" look with the option C journey:
+   intro → pick a division → the form, all inside this section.
+   Black, light text. One column under 1024px, two columns from 1024px.
+   ===================================================================== */
+.contact-calm {
+  display: grid;
+  gap: var(--space-8);
+  color: var(--color-white);
+}
+
+.contact-calm__title {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(2.125rem, 1.4rem + 3vw, 4rem); /* 34px phone → 64px laptop */
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.contact-calm__lede {
+  max-width: 30rem;
+  margin: 0 0 var(--space-6);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.1875rem); /* 16 → 19px */
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* white button, black mono text; the arrow slides 6px on hover */
+.contact-calm__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-white);
+  border-radius: 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.contact-calm__arrow {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out);
+}
+
+.contact-calm__button:hover .contact-calm__arrow,
+.contact-calm__button:focus-visible .contact-calm__arrow,
+.contact-calm__choice:hover .contact-calm__arrow,
+.contact-calm__choice:focus-visible .contact-calm__arrow {
+  transform: translateX(6px);
+}
+
+.contact-calm__button:focus-visible,
+.contact-calm__choice:focus-visible,
+.contact-calm__link:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+/* ---- step 2: pick a division (plain choices, no track list) ---- */
+.contact-calm__choices {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.contact-calm__choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0 var(--space-5);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.contact-calm__choice:hover,
+.contact-calm__choice:focus-visible {
+  border-color: var(--choice-color);
+  background: var(--choice-color);
+  color: var(--color-black);
+}
+
+.contact-calm__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  flex: none;
+  background: var(--choice-color);
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+.contact-calm__choice .synth-mark {
+  height: 1.05rem;
+}
+
+.contact-calm__choice .contact-calm__arrow {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+}
+
+.contact-calm__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+}
+
+.contact-calm__link {
+  padding: 0.75rem 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.contact-calm__link:hover {
+  color: var(--color-lime);
+}
+
+/* ---- step 3: the form, in a white card across the section ---- */
+.contact-calm__form {
+  grid-column: 1 / -1;
+}
+
+.contact-calm__form .contact-card {
+  width: 100%;
+  margin: 0;
+}
+
+/* ---- contact rows inside four corner brackets ---- */
+.contact-calm__frame {
+  position: relative;
+  align-self: start;
+  padding: var(--space-4) var(--space-5);
+  font-style: normal;
+}
+
+.contact-calm__corner {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0 solid var(--color-white);
+}
+
+.contact-calm__corner--tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.contact-calm__corner--tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.contact-calm__corner--bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.contact-calm__corner--br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+.contact-calm__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 3.5rem; /* 56px */
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
+
+.contact-calm__row + .contact-calm__row {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-calm__row-name {
+  width: 5.5rem;
+  flex: none;
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.contact-calm__row-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-calm__row-arrow {
+  margin-left: auto;
+}
+
+.contact-calm__row:hover,
+.contact-calm__row:focus-visible {
+  color: var(--color-lime);
+}
+
+/* ---- footer line: place · four division dots · reach ---- */
+.contact-calm__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.contact-calm__dots {
+  display: none;
+  gap: 0.35rem;
+}
+
+.contact-calm__dots span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+}
+
+.contact-calm__step {
+  animation: contact-in 400ms var(--ease-out) both;
+}
+
+@media (min-width: 48rem) {
+  .contact-calm__button {
+    width: auto;
+    min-width: 15rem;
+  }
+
+  .contact-calm__choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-calm__dots {
+    display: flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact-calm {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: var(--space-10);
+    row-gap: var(--space-9, 4.5rem);
+  }
+
+  .contact-calm__choice {
+    min-height: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-calm__arrow,
+  .contact-calm__step {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* step changes scroll the section to the top: land below the logo pill */
+#contact {
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+
+/* touch screens: no hover colour left behind after a tap */
+@media (hover: none) {
+  .contact-calm__choice:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: transparent;
+    color: var(--color-white);
+  }
+
+  .contact-calm__link:hover {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .contact-calm__row:hover {
+    color: var(--color-white);
+  }
+
+  .contact-calm__button:hover .contact-calm__arrow,
+  .contact-calm__choice:hover .contact-calm__arrow {
+    transform: none;
+  }
+}

@@ -79,3 +79,38 @@
     font-size: var(--text-label);
   }
 }
+
+/* ---- Label only (no line): a plain section label ---- */
+.morse-divider {
+  min-height: 0;
+  overflow: visible;
+}
+
+.morse-divider__label {
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: none;
+  transform: none;
+}
+
+.morse-divider:not(.morse-divider--labelled) {
+  display: none;
+}
+
+/* ---- plain divider (replaces the morse line): label, then a thin solid rule ---- */
+.morse-divider--labelled {
+  gap: var(--space-4);
+}
+
+.morse-divider--labelled::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.morse-divider--labelled .morse-divider__label {
+  flex: none;
+}

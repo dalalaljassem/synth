@@ -1,0 +1,113 @@
+.arch-word {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: var(--arch-word-h);
+  padding: 0 0.6vw;
+  overflow: hidden;
+  font-size: 19.5vw;
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  color: var(--arch-ink);
+}
+
+.arch-word span {
+  display: block;
+  transform: translateY(0.035em);
+}
+
+.arch-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  height: calc(100svh - var(--arch-word-h) - var(--arch-nav-h));
+  min-height: 24rem;
+  overflow: hidden;
+}
+
+.arch-hero__diagonal {
+  position: absolute;
+  inset: calc(var(--arch-nav-h) * -1) 0 0 0;
+  width: 100%;
+  height: calc(100% + var(--arch-nav-h));
+  pointer-events: none;
+}
+
+.arch-hero__diagonal line {
+  stroke: rgba(15, 15, 15, 0.18);
+  stroke-width: 1;
+}
+
+.arch-hero__tagline {
+  grid-column: 2 / span 2;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 6vh;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.arch-hero__statement {
+  grid-column: 5 / span 3;
+  align-self: center;
+  margin: 0 0 12vh;
+  max-width: 15em;
+  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.arch-hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  margin: 0;
+  padding-left: 0.5rem;
+  font-size: 0.7rem;
+}
+
+.arch-hero__scroll-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 3.2rem;
+  background: linear-gradient(transparent, var(--arch-ink));
+  transform-origin: bottom;
+  animation: arch-scroll-cue 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+@keyframes arch-scroll-cue {
+  0% { transform: scaleY(0); transform-origin: bottom; }
+  45% { transform: scaleY(1); transform-origin: bottom; }
+  55% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: top; }
+}
+
+@media (max-width: 47.99rem) {
+  .arch-hero {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .arch-hero__tagline {
+    grid-column: 1 / span 2;
+    align-self: end;
+    margin: 0 0 4.5rem 0.75rem;
+  }
+
+  .arch-hero__statement {
+    grid-column: 1 / -1;
+    align-self: start;
+    margin: 18vh 0.75rem 0;
+    font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-hero__scroll-line {
+    animation: none;
+  }
+}

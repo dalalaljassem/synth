@@ -8,6 +8,7 @@ import { ProjectPage } from '@/pages/ProjectPage';
 import { ClientPage } from '@/pages/ClientPage';
 import { CampaignPage } from '@/pages/CampaignPage';
 import { SubBrandPage } from '@/pages/SubBrandPage';
+import { ArchitecturePage } from '@/pages/ArchitecturePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export function App() {
@@ -26,6 +27,8 @@ export function App() {
         <Route path="/formed/:client" element={<ClientPage />} />
         <Route path="/formed/:client/:campaign" element={<CampaignPage />} />
         <Route path="/objects" element={<SubBrandPage key="objects" brand="objects" />} />
+        <Route path="/build" element={<SubBrandPage key="build" brand="build" />} />
+        <Route path="/architecture" element={<ArchitecturePage />} />
         <Route path="/projects/:slug" element={<ProjectPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

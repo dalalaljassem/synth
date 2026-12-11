@@ -90,3 +90,18 @@
 .home-page {
   overflow-x: clip;
 }
+
+/* ---- Equal spacing: every section is one --section-gap from the next ---- */
+.home-page__statement .statement-section {
+  padding-block: 0;
+}
+
+.home-page__dark-band {
+  gap: var(--section-gap);
+  padding-block: var(--section-gap);
+}
+
+.home-page__dark-band > *,
+.home-page__dark-band .contact-section {
+  padding-block: 0;
+}

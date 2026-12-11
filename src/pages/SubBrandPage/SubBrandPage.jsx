@@ -2,15 +2,17 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SynthMark } from '@/components/ui/SynthMark';
-import { IsometricArt } from '@/components/art';
+import { Icon } from '@/components/ui/Icon';
 import { ShowcaseSection } from '@/sections/home/ShowcaseSection';
 import { ObjectField } from '@/sections/objects/ObjectField';
 import { ClientGrid } from '@/sections/formed/ClientGrid';
+import { BuildProject } from '@/sections/build/BuildProject';
 import { ContactSection } from '@/sections/home/ContactSection';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { getSiteContent } from '@/services/contentService';
+import '@/pages/ProjectPage/ProjectPage.css';
 import './SubBrandPage.css';
 
 /**
@@ -67,14 +69,17 @@ export function SubBrandPage({ brand }) {
               <p className="sub-brand-page__meta">{sub.meta}</p>
             </div>
             <div className="sub-brand-page__art">
-              <IsometricArt variant={sub.art} label={`${sub.name} illustration`} />
+              {/* one drawing per sub-brand: /images/art/<brand>.svg */}
+              <img className="sub-brand-page__art-img" src={`/images/art/${brand}.svg`} alt={`${sub.name} illustration`} />
             </div>
           </section>
         </div>
 
         {/* synth.objects: floating object table instead of the bento */}
         {/* synth.formed: a card for every client (→ campaigns → campaign) */}
-        {sub.clients ? (
+        {sub.project ? (
+          <BuildProject {...sub.project} />
+        ) : sub.clients ? (
           <ClientGrid />
         ) : sub.field ? (
           <ObjectField {...sub.field} />
@@ -88,6 +93,12 @@ export function SubBrandPage({ brand }) {
           </div>
         </div>
       </main>
+
+      {/* glass back pill: back to the home page */}
+      <Link className="project-page__back project-page__back--fixed" to="/">
+        <Icon name="arrow-left" />
+        <span className="visually-hidden">Back to home</span>
+      </Link>
     </div>
   );
 }

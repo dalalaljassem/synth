@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="12 98 572 656">
+  <defs>
+    <style>
+      .st0 {
+        stroke-dasharray: 10;
+      }
+
+      .st0, .st1, .st2 {
+        fill: none;
+        stroke: #231f20;
+        stroke-miterlimit: 10;
+      }
+
+      .st1 {
+        stroke-dasharray: 10.06 10.06;
+      }
+
+      .st3 {
+        fill: #514a9f;
+      }
+    </style>
+  </defs>
+  <g id="Layer_3">
+    <polygon class="st2" points="71.35 311.26 297.64 183.79 520.8 311.26 520.8 570.6 297.64 696.98 71.35 568.41 71.35 311.26"/>
+  </g>
+  <g id="Layer_4">
+    <ellipse class="st1" cx="297.34" cy="436.54" rx="115.66" ry="277.25" transform="translate(-229.38 475.77) rotate(-60)"/>
+  </g>
+  <g id="Layer_5">
+    <ellipse class="st2" cx="296.08" cy="437.64" rx="277.25" ry="115.66" transform="translate(-179.15 206.67) rotate(-30)"/>
+  </g>
+  <g id="Layer_7">
+    <line class="st0" x1="296.08" y1="440.38" x2="297.64" y2="183.79"/>
+  </g>
+  <g id="Layer_8">
+    <polyline class="st0" points="518.13 571.6 296.86 443.84 75.58 565.08"/>
+    <polyline class="st2" points="71.35 568.41 59.52 575.05 59.52 306.04"/>
+    <polyline class="st2" points="297.53 709.9 530.76 575.05 520.8 570.6"/>
+    <path class="st2" d="M530.76,575.05v-271.18,271.18Z"/>
+  </g>
+  <g id="Layer_2">
+    <circle class="st3" cx="297.64" cy="437.64" r="52.09"/>
+  </g>
+  <g id="Layer_9">
+    <polyline class="st2" points="297.75 696.97 297.53 709.9 59.52 575.05"/>
+    <path class="st2" d="M520.8,570.6"/>
+    <polyline class="st2" points="297.59 183.79 297.68 170.86 530.76 303.87 520.32 311.51"/>
+    <polyline class="st2" points="297.68 170.86 59.52 306.04 71.35 311.26"/>
+  </g>
+</svg>

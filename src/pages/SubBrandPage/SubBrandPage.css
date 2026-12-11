@@ -137,9 +137,22 @@
   box-shadow: 0 0 0 1px var(--color-black);
 }
 
+/* drawing: smaller on phones, grows with the screen, capped on desktop */
 .sub-brand-page__art {
-  width: min(100%, 30rem);
+  width: clamp(11rem, 55vw, 16rem);
   margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+  .sub-brand-page__art {
+    width: clamp(14rem, 28vw, 21rem);
+  }
+}
+
+.sub-brand-page__art-img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media (min-width: 64rem) {

@@ -167,6 +167,10 @@
   background: rgba(217, 217, 217, 0.45);
 }
 
+.project-page__back--fixed {
+  position: fixed;
+}
+
 .project-page__back .icon {
   width: 2.95rem;
 }
