@@ -1,0 +1,133 @@
+/* Sub-brand drawings: gentle, looping motion on each layer. */
+.art-drawing__svg,
+.art-drawing__svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* moving layers may drift a little past the frame */
+.art-drawing__svg svg {
+  overflow: visible;
+}
+
+.art-drawing [data-part] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* shared: the coloured dot breathes, dashed lines run */
+.art-drawing [data-part='circle'],
+.art-drawing--objects [data-part='Layer_2'],
+.art-drawing--build [data-part='Layer_2'],
+.art-drawing--systems [data-part='Layer_2'] {
+  animation: art-pulse 3.2s ease-in-out infinite;
+}
+
+.art-drawing .art-formed-st4,
+.art-drawing .art-objects-st0,
+.art-drawing .art-build-st2,
+.art-drawing .art-build-st3,
+.art-drawing .art-build-st5,
+.art-drawing .art-systems-st0,
+.art-drawing .art-systems-st1 {
+  animation: art-dash 1.6s linear infinite;
+}
+
+/* formed: plates breathe apart around the wave */
+.art-drawing--formed [data-part='top'] {
+  animation: art-up 4.8s ease-in-out infinite;
+}
+
+.art-drawing--formed [data-part='bottom'],
+.art-drawing--formed [data-part='Layer_7'] {
+  animation: art-down 4.8s ease-in-out infinite;
+}
+
+.art-drawing--formed [data-part='Layer_6'] {
+  animation: art-sway 4.8s ease-in-out infinite;
+}
+
+/* objects: an exploded view that drifts apart and back */
+.art-drawing--objects [data-part='Layer_3'] {
+  animation: art-up 5s ease-in-out infinite;
+}
+
+.art-drawing--objects [data-part='Layer_4'] {
+  animation: art-up-small 5s ease-in-out infinite;
+}
+
+.art-drawing--objects [data-part='Layer_5'] {
+  animation: art-down 5s ease-in-out infinite;
+}
+
+/* build: walls open a little, the floor plate floats */
+.art-drawing--build [data-part='left'] {
+  animation: art-left 5.2s ease-in-out infinite;
+}
+
+.art-drawing--build [data-part='right'] {
+  animation: art-right 5.2s ease-in-out infinite;
+}
+
+.art-drawing--build [data-part='Layer_6'] {
+  animation: art-up-small 5.2s ease-in-out infinite;
+}
+
+/* systems: the orbits turn slowly in opposite directions */
+.art-drawing--systems [data-part='Layer_4'] {
+  animation: art-turn 26s linear infinite;
+}
+
+.art-drawing--systems [data-part='Layer_5'] {
+  animation: art-turn 32s linear infinite reverse;
+}
+
+@keyframes art-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes art-dash {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes art-up {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes art-up-small {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes art-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(14px); }
+}
+
+@keyframes art-sway {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-3px) scaleY(1.06); }
+}
+
+@keyframes art-left {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-14px); }
+}
+
+@keyframes art-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(14px); }
+}
+
+@keyframes art-turn {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-drawing * {
+    animation: none !important;
+  }
+}

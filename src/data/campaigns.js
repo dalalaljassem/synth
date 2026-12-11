@@ -107,13 +107,13 @@ const CAMPAIGNS = {
     { title: 'The Sculpt Formula', slides: [7, 8, 9, 10, 11] },
     { title: 'House of Cards', slides: [12, 13, 14, 15], cover: 'cover-house-of-cards' },
   ],
-  bocado: [{ title: 'Bold Red', slides: [1, 2, 3, { video: 'reel-1' }] }],
+  bocado: [{ title: 'Bold Red', slides: [1, 2, 3, { video: 'reel-1' }], cover: 'cover-bold-red' }],
   'bbt': [{ title: 'Fright Bites', slides: [1, 2, 3, 4], cover: 'slide-04' }],
   'good-neighbor': [{ title: 'Banana Bread Supremacy', slides: [1, 2, 3, 4] }],
   'neighbors': [{ title: 'Pull Up a Seat', slides: [1, 2, { video: 'reel-1' }] }],
-  'butter-theory': [{ title: 'A Little Savory Theory', slides: [1, 2] }],
+  'butter-theory': [{ title: 'A Little Savory Theory', slides: [1, 2], cover: 'cover-savory-theory' }],
   'say-suco': [{ title: 'Hot & Cold', slides: [1, 2, 3, 4, 5, 6, 7, { video: 'reel-1' }, { video: 'reel-2' }] }],
-  'caparica': [{ title: 'Charm Maxing', slides: [1, 2, 3, 4, 5, 6, 7, { video: 'reel-1' }, { video: 'reel-2' }, { video: 'reel-3' }] }],
+  'caparica': [{ title: 'Charm Maxing', slides: [1, 2, 3, 4, 5, 6, 7, { video: 'reel-1' }, { video: 'reel-2' }, { video: 'reel-3' }], cover: 'cover-charm-maxing' }],
   principale: [{ title: 'Ombra di Limone', slides: [1, 2, 3, 4, 'ombra-1', 'ombra-2', 'ombra-3', 'ombra-4'] }],
 };
 
@@ -192,7 +192,7 @@ export const projectHref = (slug) => (NOT_CLIENTS.includes(slug) ? `/projects/${
 
 /* Client cards normally show the first slide; these use a cleaner image
    (e.g. a poster without its white frame) */
-const CARD_COVERS = { bbt: 'slide-04' };
+const CARD_COVERS = { bbt: 'slide-04', caparica: 'cover-charm-maxing', 'butter-theory': 'cover-savory-theory', bocado: 'cover-bold-red' };
 
 /** Every published client, in project order */
 export function formedClients() {

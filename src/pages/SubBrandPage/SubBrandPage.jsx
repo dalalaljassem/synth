@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SynthMark } from '@/components/ui/SynthMark';
+import { ArtDrawing } from '@/components/art';
 import { Icon } from '@/components/ui/Icon';
 import { ShowcaseSection } from '@/sections/home/ShowcaseSection';
 import { ObjectField } from '@/sections/objects/ObjectField';
@@ -70,7 +71,7 @@ export function SubBrandPage({ brand }) {
             </div>
             <div className="sub-brand-page__art">
               {/* one drawing per sub-brand: /images/art/<brand>.svg */}
-              <img className="sub-brand-page__art-img" src={`/images/art/${brand}.svg`} alt={`${sub.name} illustration`} />
+              <ArtDrawing name={brand} label={`${sub.name} illustration`} className="sub-brand-page__art-img" />
             </div>
           </section>
         </div>
