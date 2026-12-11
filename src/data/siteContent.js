@@ -232,6 +232,7 @@ export const siteContent = {
           {
             id: 'ramadan-hamper-pouf',
             name: 'Ramadan Hamper Pouf',
+            turntableScale: 0.7, // smaller on the objects turntable
             meta: '01 / Nagwa',
             image: '/images/objects/ramadan-hamper-pouf.webp',
             thumb: '/images/objects/ramadan-hamper-pouf-sm.webp',

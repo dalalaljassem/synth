@@ -174,7 +174,12 @@ export function ObjectTurntable({ items = [], label = 'Objects' }) {
 
         <ul className="object-turntable__objects">
           {items.map((item, i) => (
-            <li key={item.id} ref={(el) => (objRefs.current[i] = el)} className="object-turntable__object">
+            <li
+              key={item.id}
+              ref={(el) => (objRefs.current[i] = el)}
+              className="object-turntable__object"
+              style={{ '--item-scale': item.turntableScale ?? 1 }}
+            >
               <button
                 type="button"
                 className="object-turntable__button"
