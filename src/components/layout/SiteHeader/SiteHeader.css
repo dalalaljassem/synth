@@ -234,6 +234,17 @@
   .site-header__tags {
     display: flex;
   }
+
+  /* desktop: logo stays left, the types sit in the middle of the bar */
+  .site-header__inner {
+    position: relative;
+  }
+
+  .site-header__types {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 @media (max-width: 47.99rem) {
