@@ -141,6 +141,13 @@
   background: var(--notch-bg);
 }
 
+/* the two image corners beside the notch stay sharp: only the notch's
+   inner corner is rounded (the two rounders below are switched off) */
+.notched::before,
+.notched__media::after {
+  display: none;
+}
+
 /* rounds the image corner above the notch… */
 .notched::before {
   right: 0;
