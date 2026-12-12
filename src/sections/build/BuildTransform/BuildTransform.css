@@ -1,0 +1,220 @@
+.build-transform {
+  --ink: 0;
+  --mono: 0;
+  --mat: 0;
+  --anno: 0;
+  --lines: 1;
+  --push: 0;
+  position: relative;
+  height: 560vh;
+  background: #f0f0ee;
+  color: #0f0f0f;
+}
+
+.build-transform__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  height: 100svh;
+  padding: calc(var(--header-height) + 1rem) var(--gutter) 2rem;
+  overflow: hidden;
+}
+
+.build-transform__sheet {
+  position: relative;
+  justify-self: center;
+  /* as big as the screen height allows, never wider than its column */
+  width: min(100%, calc((100svh - var(--header-height) - 3rem) * 1144 / 1390));
+  margin: 0;
+}
+
+/* the picture: render under, drawing multiplied on top */
+.build-transform__frame {
+  position: absolute;
+  overflow: hidden;
+  background: #f1f0ec; /* the drawing's paper */
+}
+
+.build-transform__camera {
+  position: absolute;
+  inset: 0;
+  transform: scale(calc(1 + var(--push) * 0.12));
+  transform-origin: 50% 46%;
+  will-change: transform;
+}
+
+.build-transform__camera img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.build-transform__mono {
+  opacity: var(--mono);
+  filter: grayscale(1) contrast(0.9) brightness(1.25);
+}
+
+/* colour rises from the floor up, with a soft front */
+.build-transform__colour {
+  --edge: calc(var(--mat) * 130% - 30%);
+  filter: brightness(calc(0.88 + var(--push) * 0.14)) saturate(calc(0.85 + var(--push) * 0.2));
+  -webkit-mask-image: linear-gradient(to top, #000 var(--edge), transparent calc(var(--edge) + 30%));
+  mask-image: linear-gradient(to top, #000 var(--edge), transparent calc(var(--edge) + 30%));
+}
+
+.build-transform__drawing {
+  mix-blend-mode: multiply;
+  opacity: var(--lines);
+  clip-path: inset(0 0 calc((1 - var(--ink)) * 100%) 0);
+}
+
+/* annotations */
+.build-transform__notes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #0f0f0f;
+  stroke-width: 1.2;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.build-transform__notes text {
+  fill: #0f0f0f;
+  stroke: none;
+}
+
+.build-transform__notes .bt-small {
+  font-size: 16px;
+  fill: #6b6b6b;
+}
+
+.build-transform__notes .bt-big {
+  font-family: var(--font-sans);
+  font-size: 42px;
+  letter-spacing: -0.01em;
+}
+
+.build-transform__notes > rect.bt-draw {
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--ink));
+  opacity: var(--lines);
+}
+
+.bt-level,
+.bt-dim,
+.bt-callout,
+.bt-title {
+  opacity: var(--anno);
+}
+
+.bt-dash {
+  stroke-dasharray: 6 8;
+  stroke-width: 0.8;
+  opacity: 0.5;
+}
+
+.bt-callout .bt-draw {
+  stroke-width: 0.9;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--anno));
+}
+
+.bt-callout circle,
+.bt-fill {
+  fill: #0f0f0f;
+}
+
+/* the principles, beside it */
+.build-transform__copy {
+  position: relative;
+  align-self: center;
+  height: 16rem;
+}
+
+.build-transform__item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 450ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.build-transform__item.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.build-transform__title {
+  margin: 0 0 1.5rem;
+  max-width: 9em;
+  font-size: clamp(2rem, 3.5vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.build-transform__text {
+  max-width: 22rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.build-transform__counter {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1rem;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.build-transform__total {
+  color: #8a8a8a;
+}
+
+@media (max-width: 47.99rem) {
+  .build-transform__stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1rem;
+    padding: calc(var(--header-height) + 0.5rem) var(--gutter) 2.5rem;
+  }
+
+  .build-transform__sheet {
+    align-self: center;
+    width: min(100%, calc((100svh - var(--header-height) - 14rem) * 1144 / 1390));
+  }
+
+  .build-transform__copy {
+    height: 9.5rem;
+  }
+
+  .build-transform__title {
+    margin-bottom: 0.75rem;
+    font-size: 1.75rem;
+  }
+
+  .build-transform__text {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-transform__camera { transform: none; }
+}

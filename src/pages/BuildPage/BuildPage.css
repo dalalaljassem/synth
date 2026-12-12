@@ -1,0 +1,401 @@
+/* ===== synth.build start: a band, then one column per project ===== */
+.build-cols {
+  --line: rgba(0, 0, 0, 0.12);
+  --ease-fold: cubic-bezier(0.7, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+}
+
+.build-cols__band {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--gutter) var(--space-5);
+}
+
+.build-cols__mark {
+  display: block;
+  width: auto;
+  height: 1.4rem;
+  margin-bottom: var(--space-3);
+}
+
+.build-cols__text {
+  max-width: 24rem;
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.45;
+}
+
+.build-cols__title {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+
+.build-cols__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--color-black);
+  border-radius: 999px;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.build-cols__pill:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.build-cols__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* one column */
+.build-col {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  outline-offset: -3px;
+}
+
+.build-col--project {
+  height: 56svh;
+}
+
+.build-col--empty {
+  height: 8rem;
+  color: #9a9a9a;
+}
+
+.build-col__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: var(--color-white);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.build-col__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1100ms var(--ease-fold);
+}
+
+.build-col__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 28%, transparent 55%, rgba(0, 0, 0, 0.55));
+}
+
+.build-col__top {
+  position: absolute;
+  top: var(--space-5);
+  left: var(--gutter);
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* fixed width, so the text never reflows while the column folds */
+.build-col__body {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(20rem, calc(100vw - 2 * var(--gutter) - 4rem));
+}
+
+.build-col__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+}
+
+.build-col__label {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+  font-weight: 300;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.build-col__more {
+  display: none;
+}
+
+.build-col__go {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-5);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+
+.build-col__link:hover .build-col__go,
+.build-col__link:focus-visible .build-col__go {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---- laptop and up: columns side by side, hover opens one across the row ---- */
+@media (min-width: 64rem) {
+  .build-cols {
+    height: calc(100svh - var(--header-height));
+    min-height: 38rem;
+  }
+
+  .build-cols__band {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding: var(--space-6) var(--space-5) var(--space-6);
+  }
+
+  .build-cols__head {
+    padding-left: var(--space-5);
+  }
+
+  .build-cols__list {
+    flex: 1;
+    flex-direction: row;
+    min-height: 0;
+  }
+
+  .build-col,
+  .build-col--project,
+  .build-col--empty {
+    flex: 1 1 0;
+    height: auto;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    transition: flex-grow 900ms var(--ease-fold), border-color 400ms;
+  }
+
+  .build-col:first-child {
+    border-left-color: transparent;
+  }
+
+  .build-col__top,
+  .build-col__body {
+    left: var(--space-5);
+  }
+
+  .build-col__body {
+    bottom: var(--space-6);
+    width: calc(100vw / var(--cols, 4) - 2 * var(--space-5) - 3.5rem);
+  }
+
+  .build-col__go {
+    right: var(--space-5);
+    bottom: var(--space-6);
+  }
+
+  .build-col__img {
+    transform: scale(1.02);
+  }
+
+  /* the open column's extra line, on the right */
+  .build-col__more {
+    position: absolute;
+    right: calc(var(--space-5) + 4.5rem);
+    bottom: var(--space-6);
+    display: block;
+    width: 22rem;
+    font-size: var(--text-body);
+    line-height: 1.45;
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: opacity 300ms ease, transform 500ms var(--ease-fold);
+  }
+
+  /* one open → it takes the row, the rest fold to nothing */
+  .build-cols__list:has(.build-col:hover, .build-col:focus-within, .build-col:focus) .build-col {
+    flex-grow: 0.0001;
+    border-left-color: transparent;
+  }
+
+  .build-cols__list:has(.build-col:hover, .build-col:focus-within, .build-col:focus) .build-col:is(:hover, :focus-within, :focus) {
+    flex-grow: 1;
+  }
+
+  .build-col:is(:hover, :focus-within) .build-col__img {
+    transform: scale(1);
+  }
+
+  .build-col:is(:hover, :focus-within, :focus) .build-col__more {
+    opacity: 1;
+    transform: none;
+    transition-delay: 450ms;
+  }
+
+  .build-col--empty:is(:hover, :focus) {
+    background: #111;
+    color: #8a8a8a;
+  }
+
+  .build-col--empty {
+    transition: flex-grow 900ms var(--ease-fold), background-color 500ms, color 500ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-col,
+  .build-col__img,
+  .build-col__more {
+    transition: none !important;
+  }
+}
+
+/* the architecture-page sections, in the site's own type */
+.build-arch {
+  --arch-ink: #0f0f0f;
+  --arch-paper: #f0f0f0;
+  --arch-dark: #0e0e0e;
+  --arch-gray: #8a8a8a;
+  --arch-nav-h: 0px;
+  background: var(--arch-paper);
+  color: var(--arch-ink);
+}
+
+/* ===== project page: the film first, the drawing slides over it ===== */
+.build-hero {
+  position: sticky;
+  top: var(--header-height); /* stays put under the bar while the drawing slides over */
+  z-index: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: calc(100svh - var(--header-height));
+  background: #0e0e0e;
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.build-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--gutter);
+}
+
+.build-hero__back {
+  align-self: flex-start;
+  color: #9a9a9a;
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.build-hero__back:hover {
+  color: var(--color-white);
+}
+
+.build-hero__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 1.2rem + 4.2vw, 6rem);
+  font-weight: 300;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.build-hero__text {
+  max-width: 30rem;
+  margin: 0;
+  color: #c9c9c9;
+  font-size: var(--text-body);
+  line-height: 1.45;
+}
+
+.build-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.build-hero__facts dt {
+  color: #8a8a8a;
+}
+
+.build-hero__facts dd {
+  margin: 0.25rem 0 0;
+  color: var(--accent);
+}
+
+.build-hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+/* everything after the film covers it */
+.build-project-page .build-arch,
+.build-project-page .sub-brand-page__footer {
+  position: relative;
+  z-index: 1;
+}
+
+.build-project-page .build-transform {
+  box-shadow: 0 -2rem 4rem rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 64rem) {
+  .build-hero {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .build-hero__copy {
+    justify-content: flex-end;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-6) var(--space-7);
+  }
+
+  .build-hero__back {
+    margin-bottom: auto;
+  }
+
+  /* portrait film at full height */
+  .build-hero__video {
+    width: auto;
+    height: calc(100svh - var(--header-height));
+    aspect-ratio: 4 / 5;
+  }
+}

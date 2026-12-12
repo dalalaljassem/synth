@@ -195,27 +195,62 @@ export const siteContent = {
         'Spaces and structures built from research: interiors, retail and installations that make a brand physical.',
       // Project shown on the page: renders in /images/build/<slug>/, video in /videos/build/
       // DRAFT: project name, facts and description are placeholders until the final copy is in
-      project: {
-        name: 'The Café Pavilion',
-        title: 'Pavilion',
-        description:
-          'An open-air café under a mirrored canopy: fluted glass, chrome rails and burl-wood seating set among palms, built around the ritual of slowing down for coffee.',
-        facts: [
-          { label: 'Program', value: 'Café' },
-          { label: 'Status', value: 'Concept' },
-          { label: 'Year', value: '2026' },
-        ],
-        video: '/videos/build/kiosk-artwork.mp4',
-        poster: '/images/build/kiosk/artwork-poster.webp',
-        views: [
-          { label: 'Front elevation', image: '/images/build/kiosk/front.webp', thumb: '/images/build/kiosk/front-thumb.webp' },
-          { label: 'Exterior perspective', image: '/images/build/kiosk/exterior.webp', thumb: '/images/build/kiosk/exterior-thumb.webp' },
-          { label: 'Seating detail', image: '/images/build/kiosk/close-up-1.webp', thumb: '/images/build/kiosk/close-up-1-thumb.webp', focus: '50% 60%' },
-          { label: 'Counter detail', image: '/images/build/kiosk/close-up-2.webp', thumb: '/images/build/kiosk/close-up-2-thumb.webp', focus: '50% 45%' },
-          { label: 'Seating close-up', image: '/images/build/kiosk/close-up-3.webp', thumb: '/images/build/kiosk/close-up-3-thumb.webp', focus: '50% 55%' },
-          { label: 'Table from above', image: '/images/build/kiosk/axon.webp', thumb: '/images/build/kiosk/axon-thumb.webp', focus: '50% 40%' },
-        ],
-      },
+      // one entry per project: /build lists them as columns, /build/<slug> is the page
+      projects: [
+        {
+          slug: 'cafe-pavilion', // → /build/cafe-pavilion
+          name: 'The Café Pavilion',
+          title: 'Pavilion',
+          description:
+            'An open-air café under a mirrored canopy: fluted glass, chrome rails and burl-wood seating set among palms, built around the ritual of slowing down for coffee.',
+          facts: [
+            { label: 'Program', value: 'Café' },
+            { label: 'Status', value: 'Concept' },
+            { label: 'Year', value: '2026' },
+          ],
+          // project page: the four principles, with the drawing → render video
+          // played by scroll beside them
+          principles: [
+            { step: 'Direction', title: 'Idea Before Image', text: 'Every project starts with a clear spatial idea: proportion, hierarchy and movement, tested before anything is rendered.' },
+            { step: 'System', title: 'Structure as Foundation', text: 'Structure, services and tolerances are resolved early. A building has to be buildable and exact, not only expressive.' },
+            { step: 'Material', title: 'Material Intelligence', text: 'Materials are chosen for climate, longevity and how they age under the Gulf sun: glass, metal, stone and timber that earn their place.' },
+            { step: 'Resolution', title: 'Detail as Discipline', text: 'Junctions, edges and finishes are refined through every stage, so nothing is left to chance on site.' },
+          ],
+          // the section drawing that turns into the render (same framing, 864 × 1080);
+          // callout and level positions are in the drawing's pixels
+          section: {
+            title: "Section A–A'",
+            scale: '1:50',
+            drawing: '/images/build/section/drawing.webp',
+            render: '/images/build/section/render.webp',
+            levels: [
+              { value: '+3.20', label: 'Canopy', y: 68 },
+              { value: '+1.10', label: 'Counter', y: 595 },
+              { value: '±0.00', label: 'FFL', y: 885 },
+            ],
+            callouts: [
+              { label: 'Fluted glass screen', x: 200, y: 250, side: 'top' },
+              { label: 'Oculus canopy', x: 587, y: 75, side: 'top' },
+              { label: 'Palm court', x: 800, y: 250, side: 'top' },
+              { label: 'Burl wood counter', x: 150, y: 670, side: 'bottom' },
+              { label: 'Stainless rail', x: 257, y: 775, side: 'bottom', row: 1 },
+              { label: 'Pendant table', x: 430, y: 470, side: 'top', row: 1 },
+              { label: 'Terrazzo floor', x: 560, y: 960, side: 'bottom' },
+              { label: 'Pastry display', x: 755, y: 530, side: 'bottom', row: 1 },
+            ],
+          },
+          video: '/videos/build/kiosk-artwork.mp4',
+          poster: '/images/build/kiosk/artwork-poster.webp',
+          views: [
+            { label: 'Front elevation', image: '/images/build/kiosk/front.webp', thumb: '/images/build/kiosk/front-thumb.webp' },
+            { label: 'Exterior perspective', image: '/images/build/kiosk/exterior.webp', thumb: '/images/build/kiosk/exterior-thumb.webp' },
+            { label: 'Seating detail', image: '/images/build/kiosk/close-up-1.webp', thumb: '/images/build/kiosk/close-up-1-thumb.webp', focus: '50% 60%' },
+            { label: 'Counter detail', image: '/images/build/kiosk/close-up-2.webp', thumb: '/images/build/kiosk/close-up-2-thumb.webp', focus: '50% 45%' },
+            { label: 'Seating close-up', image: '/images/build/kiosk/close-up-3.webp', thumb: '/images/build/kiosk/close-up-3-thumb.webp', focus: '50% 55%' },
+            { label: 'Table from above', image: '/images/build/kiosk/axon.webp', thumb: '/images/build/kiosk/axon-thumb.webp', focus: '50% 40%' },
+          ],
+        },
+      ],
     },
     objects: {
       name: 'synth.objects',

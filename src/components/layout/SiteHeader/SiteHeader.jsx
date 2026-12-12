@@ -134,7 +134,7 @@ export function SiteHeader({ logo, tags = [], variant = 'page' }) {
 function buildTypes(content) {
   const color = (id, fallback) => content?.categories?.items?.find((c) => c.id === id)?.color ?? fallback;
   const objects = content?.subBrands?.objects?.field?.items ?? [];
-  const build = content?.subBrands?.build?.project;
+  const builds = content?.subBrands?.build?.projects ?? [];
   const clients = formedClients();
 
   return [
@@ -148,7 +148,7 @@ function buildTypes(content) {
     },
     {
       id: 'build', label: 'Build', to: '/build', color: color('build', '#028985'), all: 'Open synth.build', fit: 'cover',
-      items: build ? [{ key: 'project', name: build.name, image: build.views?.[0]?.thumb ?? build.poster, to: '/build' }] : [],
+      items: builds.map((b) => ({ key: b.slug, name: b.name, image: b.views?.[0]?.thumb ?? b.poster, to: `/build/${b.slug}` })),
     },
   ];
 }
