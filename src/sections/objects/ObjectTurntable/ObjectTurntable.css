@@ -85,9 +85,9 @@
   left: 50%;
   bottom: 0;
   display: block;
-  /* per-object size (turntableScale in siteContent), standing on the same spot */
-  width: calc(100% * var(--item-scale, 1));
-  height: calc(100% * var(--item-scale, 1));
+  /* every object covers the same area (--item-scale, set from its shape); width follows its shape */
+  width: auto;
+  height: calc(100% * var(--item-scale, 0.8));
   transform: translateX(-50%);
   padding: 0;
   border: 0;
@@ -102,7 +102,8 @@
 
 .object-turntable__button img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: none;
   height: 100%;
   object-fit: contain;
   object-position: 50% 100%;
@@ -191,6 +192,20 @@
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   pointer-events: none;
+}
+
+/* phones and tablets: the open object takes the whole page, above the navbar */
+@media (max-width: 63.99rem) {
+  .object-turntable .object-field__panel {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-header) + 2);
+    border-right: 0;
+  }
+
+  .object-turntable .object-field__panel-inner {
+    padding-top: calc(var(--space-5) + 2.75rem + var(--space-4)); /* clear the × button */
+  }
 }
 
 @media (max-width: 47.99rem) {

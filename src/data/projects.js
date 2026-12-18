@@ -316,7 +316,7 @@ export const projects = [
     status: 'published',
     textTone: 'light',
     background: '#1a1a1a',
-    logo: logoFor('atyab-al-marshoud', 'Atyab Al Marshoud', 1200, 475),
+    logo: logoFor('atyab-al-marshoud', 'Atyab Al Marshoud', 1200, 413),
     description: ATYAB_CENTURY_CAPTION,
     palette: ATYAB_CENTURY_PALETTE,
     // Century (1–3), then 4 Marshoud Marbella Edition (4–5).
@@ -578,7 +578,7 @@ export const projects = [
     status: 'published',
     textTone: 'light',
     background: '#a49b97',
-    logo: null, // no logo file yet: the name is set in type
+    logo: logoFor('good-neighbor', 'Good Neighbor', 546, 566),
     description:
       'An independent visual concept centred on Good Neighbor’s banana bread. Warm, close-up shots of golden crumbs, thick slices and slow pulls make a simple loaf feel like the best thing in the neighbourhood.',
     palette: ['#56705a', '#f2c94c', '#6b4a32', '#efece6', '#2f3a30'],
@@ -590,7 +590,7 @@ export const projects = [
     status: 'published',
     textTone: 'light',
     background: '#737b55',
-    logo: null, // no logo file yet: the name is set in type
+    logo: logoFor('neighbors', 'Neighbors Matcha', 1200, 333),
     description:
       'Visuals of Neighbors’ materials, booth setup and seasonal drink. Textured details, the pop-up space and a cozy limited pour show off the brand’s warm, friendly spirit in every frame.',
     palette: ['#2f6b3a', '#e9e1cc', '#f2a33a', '#7a4b2a', '#1f3a26'],
@@ -602,7 +602,7 @@ export const projects = [
     status: 'published',
     textTone: 'light',
     background: '#d1c1a8',
-    logo: null, // no logo file yet: the name is set in type
+    logo: logoFor('butter-theory', 'The Butter Theory', 1200, 288),
     description:
       'An independent visual campaign reimagining Butter Theory’s butter as a buttery balancing act. Playful still-life frames of savory textures and spreads, built as a swipe-through carousel.',
     palette: ['#f3e3a8', '#c98f62', '#e9e2d6', '#8a5a3b', '#3a2b20'],
@@ -614,7 +614,7 @@ export const projects = [
     status: 'published',
     textTone: 'light',
     background: '#8f5d67',
-    logo: null, // no logo file yet: the name is set in type
+    logo: { ...logoFor('say-suco', 'Say Suco', 1200, 257), tone: 'light' },
     description:
       'Fresh visuals for Say Suco’s two new products. Chilled, vibrant açaí bowls sit next to rich, steaming hot chocolate: a bold contrast of colours and textures for every mood and season.',
     palette: ['#7e1644', '#e3095e', '#d39d5c', '#efeae7', '#4d0e2a', '#558d3d'],

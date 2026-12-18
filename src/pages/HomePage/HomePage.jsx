@@ -1,5 +1,4 @@
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { StatusBar } from '@/components/layout/StatusBar';
 import { SplineScene } from '@/components/ui/SplineScene';
 import { IntroScreen } from '@/components/layout/IntroScreen';
 import { HeroSection } from '@/sections/home/HeroSection';
@@ -23,7 +22,6 @@ export function HomePage() {
   const {
     brand,
     intro,
-    statusBar,
     headerTags,
     morseCode,
     hero,
@@ -44,8 +42,13 @@ export function HomePage() {
       <main id="main" className="home-page__main">
         <div className="container home-page__intro">
           {/* 3D lime blob: fills the whole first screen, behind everything */}
-          {hero.blobScene && <SplineScene scene={hero.blobScene} reach={hero.blobReach} className="home-page__blob" />}
-          <StatusBar {...statusBar} />
+          {hero.blobScene && <SplineScene
+              scene={hero.blobScene}
+              reach={hero.blobReach}
+              scaleObject={hero.blobBlend}
+              scaleBy={hero.blobBlendScale}
+              className="home-page__blob"
+            />}
           <HeroSection
             wordmark={hero.wordmark}
             tagline={hero.tagline}
@@ -53,14 +56,15 @@ export function HomePage() {
           />
         </div>
 
-        {/* synth. world grid */}
-        <WorldSection morseCode={morseCode} {...world} />
-
+        {/* tapes, then synth. world, then the black band from the track list down */}
         <div className="container home-page__intro home-page__statement">
           <StatementSection {...statement} />
         </div>
 
-        {/* Categories + Services + Process + Contact run together as one black band */}
+        {/* synth. world grid */}
+        <WorldSection morseCode={morseCode} {...world} />
+
+        {/* Categories (track list) + Services + Process + Contact run together as one black band */}
         <div className="home-page__dark-band">
           <div className="container home-page__band-categories">
             <CategorySection morseCode={morseCode} tone="light" {...categories} />

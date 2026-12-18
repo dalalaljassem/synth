@@ -2,7 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ContactSection } from '@/sections/home/ContactSection';
 import { BuildTransform } from '@/sections/build/BuildTransform';
-import { ArchWorks } from '@/sections/architecture/ArchWorks';
+import { BuildGallery } from '@/sections/build/BuildGallery';
+import { SynthMark } from '@/components/ui/SynthMark';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -27,21 +28,19 @@ export function BuildProjectPage() {
   if (status !== 'success') return null;
   if (!project) return <NotFoundPage />;
 
-  const gallery = (project.views ?? []).map((v) => ({ title: `${project.name} — ${v.label}`, image: v.image }));
-
   return (
-    <div className="build-project-page" style={{ '--accent': sub.accent }}>
-      <SiteHeader logo={content.brand.logo} />
+    <div className={`build-project-page build-project-page--${project.tone ?? 'dark'}`} style={{ '--accent': sub.accent }}>
+      {/* the glass pill floats over the full-screen opening panel */}
+      <SiteHeader logo={content.brand.logo} variant="overlay" />
 
       <main id="main">
         {/* opens on the project film; the drawing slides up over it */}
-        <section className="build-hero" aria-label={project.name}>
+        <section className={`build-hero ${project.tone === 'light' ? 'build-hero--light' : ''}`.trim()} aria-label={project.name}>
           <div className="build-hero__copy">
-            <Link className="build-hero__back" to="/build">
-              ← synth.build
+            <Link className="build-hero__back" to="/build" aria-label="synth.build: all projects">
+              <SynthMark name="build" className="build-hero__mark" />
             </Link>
             <h1 className="build-hero__title">{project.name}</h1>
-            {project.description && <p className="build-hero__text">{project.description}</p>}
             <dl className="build-hero__facts">
               {(project.facts ?? []).map((f) => (
                 <div key={f.label}>
@@ -50,6 +49,12 @@ export function BuildProjectPage() {
                 </div>
               ))}
             </dl>
+            {project.description && (
+              <p className="build-hero__text">
+                <span className="build-hero__text-label">Concept</span>
+                {project.description}
+              </p>
+            )}
           </div>
           {project.video && (
             <video className="build-hero__video" src={project.video} poster={project.poster} autoPlay muted loop playsInline aria-hidden="true" />
@@ -62,10 +67,10 @@ export function BuildProjectPage() {
               items={project.principles}
               {...project.section}
               title={`${project.name} — ${project.section.title}`}
-              meta={(project.facts ?? []).map((f) => f.value).join(' · ')}
+              meta={(project.facts ?? []).slice(0, 3).map((f) => f.value).join(' · ')}
             />
           )}
-          {gallery.length > 0 && <ArchWorks label="Project Views" items={gallery} initial={gallery.length} />}
+          {project.views?.length > 0 && <BuildGallery label="Project views" items={project.views} tone={project.tone} />}
         </div>
 
         <div className="sub-brand-page__footer">

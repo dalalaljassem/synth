@@ -18,7 +18,7 @@ const span = (p, a, b) => clamp01((p - a) / (b - a));
  *  3. material: colour and texture rise through the space
  *  4. detail: the lines and labels lift away, light comes in, camera pushes in
  */
-export function BuildTransform({ items, drawing, render, callouts = [], levels = [], title = "Section A–A'", scale = '1:50', meta = '' }) {
+export function BuildTransform({ items, drawing, render, callouts = [], levels = [], title = "Section A–A'", scale = '1:50', meta = '', paper }) {
   const ref = useRef(null);
   const [index, setIndex] = useState(0);
 
@@ -50,6 +50,7 @@ export function BuildTransform({ items, drawing, render, callouts = [], levels =
               top: `${(M.t / SHEET.h) * 100}%`,
               width: `${(IMG.w / SHEET.w) * 100}%`,
               height: `${(IMG.h / SHEET.h) * 100}%`,
+              ...(paper ? { background: paper } : {}),
             }}
           >
             <div className="build-transform__camera">
@@ -103,15 +104,17 @@ export function BuildTransform({ items, drawing, render, callouts = [], levels =
             <g className="bt-title">
               <text className="bt-big" x={X(0)} y={Y(IMG.h + 140)}>{title}</text>
               <line x1={X(0)} x2={X(420)} y1={Y(IMG.h + 152)} y2={Y(IMG.h + 152)} />
-              <text className="bt-small" x={X(0)} y={Y(IMG.h + 178)}>{meta ? `${meta} · ` : ''}Scale {scale}</text>
-              <g transform={`translate(${X(IMG.w - 300)} ${Y(IMG.h + 150)})`}>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <rect key={i} x={i * 60} y="0" width="60" height="8" className={i % 2 ? 'bt-fill' : ''} />
-                ))}
-                {['0', '0.5', '1.0', '1.5', '2.0', '2.5m'].map((t, i) => (
-                  <text key={t} className="bt-small" x={i * 60} y="32" textAnchor="middle">{t}</text>
-                ))}
-              </g>
+              <text className="bt-small" x={X(0)} y={Y(IMG.h + 178)}>{[meta, scale && `Scale ${scale}`].filter(Boolean).join(' · ')}</text>
+              {scale && (
+                <g transform={`translate(${X(IMG.w - 300)} ${Y(IMG.h + 150)})`}>
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <rect key={i} x={i * 60} y="0" width="60" height="8" className={i % 2 ? 'bt-fill' : ''} />
+                  ))}
+                  {['0', '0.5', '1.0', '1.5', '2.0', '2.5m'].map((t, i) => (
+                    <text key={t} className="bt-small" x={i * 60} y="32" textAnchor="middle">{t}</text>
+                  ))}
+                </g>
+              )}
             </g>
           </svg>
         </figure>

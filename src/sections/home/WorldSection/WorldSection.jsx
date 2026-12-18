@@ -9,6 +9,11 @@ import './WorldSection.css';
  * Mobile: two even columns. Items come from siteContent.world.
  */
 export function WorldSection({ label, intro, columns, morseCode }) {
+  // Desktop height: the columns' average stack of tile shapes, so any number
+  // of columns and tiles fills the grid with no gaps
+  const stacks = columns.map((column) => column.reduce((sum, item) => sum + (item.ratio ?? 1.25), 0));
+  const stack = stacks.reduce((a, b) => a + b, 0) / (stacks.length || 1);
+
   return (
     <section className="world-section" aria-labelledby="world-heading">
       <div className="container world-section__header">
@@ -16,7 +21,7 @@ export function WorldSection({ label, intro, columns, morseCode }) {
         {intro && <p className="world-section__intro">{intro}</p>}
       </div>
 
-      <div className="world-section__grid">
+      <div className="world-section__grid" style={{ '--world-cols': columns.length, '--world-stack': stack.toFixed(3) }}>
         {columns.map((column, columnIndex) => (
           <div key={columnIndex} className="world-section__column">
             {column.map((item) => (

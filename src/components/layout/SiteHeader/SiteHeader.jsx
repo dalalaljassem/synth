@@ -20,6 +20,45 @@ export function SiteHeader({ logo, tags = [], variant = 'page' }) {
   const closeTimer = useRef(0);
   const barRef = useRef(null);
   const types = buildTypes(content);
+  const [tone, setTone] = useState('light');
+
+  // Glass tint follows what's behind the pill: clear glass with dark text over
+  // light areas, smoky glass with white text over dark ones (checked on scroll).
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const pill = barRef.current?.querySelector('.site-header__inner');
+      if (!pill) return;
+      const r = pill.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      let dark = 0;
+      let seen = 0;
+      for (const fx of [0.15, 0.5, 0.85]) {
+        const under = document
+          .elementsFromPoint(r.left + r.width * fx, y)
+          .find((el) => !barRef.current.contains(el));
+        const lum = luminanceUnder(under);
+        if (lum == null) continue;
+        seen += 1;
+        if (lum < 0.45) dark += 1;
+      }
+      if (seen) setTone(dark * 2 > seen ? 'dark' : 'light');
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    queue();
+    const late = window.setTimeout(check, 600); // after images and fonts settle
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(late);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    };
+  }, [location.pathname]);
 
   // close on route change, Escape, or a tap outside the bar
   useEffect(() => setOpen(null), [location.pathname]);
@@ -49,7 +88,12 @@ export function SiteHeader({ logo, tags = [], variant = 'page' }) {
   const current = types.find((t) => t.id === open);
 
   return (
-    <header ref={barRef} className={`site-header site-header--${variant}`} onMouseLeave={() => canHover() && hoverClose()}>
+    <header
+      ref={barRef}
+      className={`site-header site-header--${variant}`}
+      data-tone={tone}
+      onMouseLeave={() => canHover() && hoverClose()}
+    >
       <div className="site-header__inner">
         <Link className="site-header__home" to="/" aria-label="synth. home">
           <BrandLogo logo={logo} className="site-header__logo" decorative />
@@ -86,6 +130,20 @@ export function SiteHeader({ logo, tags = [], variant = 'page' }) {
             })}
           </ul>
         </nav>
+
+        {/* opens the contact section's project form (ContactSection listens for #start-project) */}
+        <Link
+          className="site-header__cta"
+          to="/#start-project"
+          onClick={(event) => {
+            if (location.pathname !== '/') return; // other pages: the home page opens the form on load
+            event.preventDefault();
+            if (window.location.hash === '#start-project') window.history.replaceState(null, '', '/');
+            window.location.hash = 'start-project';
+          }}
+        >
+          Start a project
+        </Link>
 
         {tags.length > 0 && (
           <ul className="site-header__tags" aria-label="Practice">
@@ -128,6 +186,21 @@ export function SiteHeader({ logo, tags = [], variant = 'page' }) {
       </div>
     </header>
   );
+}
+
+/** Brightness (0–1) of what's painted at an element: its own or its nearest
+ *  ancestor's background colour; images and videos count as mid-light. */
+function luminanceUnder(el) {
+  for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+    if (node.tagName === 'IMG' || node.tagName === 'VIDEO' || node.tagName === 'CANVAS') return 0.6;
+    const bg = getComputedStyle(node).backgroundColor;
+    const m = bg.match(/rgba?\(([^)]+)\)/);
+    if (!m) continue;
+    const [r, g, b, a = 1] = m[1].split(',').map((v) => parseFloat(v));
+    if (a < 0.5) continue;
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  }
+  return 1; // the page itself is white
 }
 
 /** Formed (clients), Objects, Build: each with its list of projects. */

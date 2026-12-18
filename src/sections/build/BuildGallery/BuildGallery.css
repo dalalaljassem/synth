@@ -1,0 +1,99 @@
+.build-gallery {
+  position: relative;
+  padding-block: var(--space-8) var(--space-9);
+  background: #0e0e0e;
+  color: var(--color-white);
+}
+
+.build-gallery__label {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.build-gallery__wide {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+/* the upright views: an even grid, so no gaps */
+.build-gallery__bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.build-gallery__item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.build-gallery__item img,
+.build-gallery__item video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.build-gallery__item.is-upright img,
+.build-gallery__item.is-upright video {
+  aspect-ratio: 4 / 5;
+  height: 100%;
+}
+
+.build-gallery__item figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(14, 14, 14, 0.72);
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.build-gallery__item figcaption span {
+  flex: none;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--accent, #028985) 55%, white);
+}
+
+/* light projects: white gallery */
+.build-gallery--light {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.build-gallery--light .build-gallery__label {
+  color: #8a8a8a;
+}
+
+.build-gallery--light .build-gallery__item {
+  background: #f2f2f2;
+}
+
+.build-gallery--light .build-gallery__item figcaption {
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--color-black);
+}
+
+.build-gallery--light .build-gallery__item figcaption span {
+  color: var(--accent, #028985);
+}
+
+@media (min-width: 64rem) {
+  .build-gallery__bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

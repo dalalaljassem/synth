@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SynthMark } from '@/components/ui/SynthMark';
+import { ArtDrawing } from '@/components/art';
 import { ContactSection } from '@/sections/home/ContactSection';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -28,36 +29,51 @@ export function BuildIndexPage() {
   const columns = projects.length + empty;
 
   return (
-    <div className="build-index" style={{ '--accent': sub.accent }}>
-      <SiteHeader logo={content.brand.logo} />
+    <div className="sub-brand-page sub-brand-page--build build-index" style={{ '--accent': sub.accent }}>
+      <SiteHeader logo={content.brand.logo} tags={content.headerTags} variant="page" />
 
-      <main id="main">
-        <section className="build-cols" aria-label="synth.build projects" style={{ '--cols': columns }}>
-          <div className="build-cols__band">
-            <div className="build-cols__intro">
-              <SynthMark name="build" className="build-cols__mark" />
-              <p className="build-cols__text">{sub.description}</p>
-            </div>
-            <div className="build-cols__head">
-              <h1 className="build-cols__title">
-                Spaces built
-                <br />
-                from research
+      <main id="main" className="sub-brand-page__main">
+        {/* same header as synth.formed and synth.objects */}
+        <div className="container sub-brand-page__intro">
+          <nav className="sub-brand-page__breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <Link to="/">Home</Link>
+              </li>
+              <li aria-current="page">{sub.name}</li>
+            </ol>
+          </nav>
+          <section className="sub-brand-page__hero" aria-label={sub.name}>
+            <div className="sub-brand-page__copy">
+              <h1 className="sub-brand-page__title">
+                <SynthMark name="build" className="sub-brand-page__logo" />
               </h1>
-              {projects[0] && (
-                <Link className="build-cols__pill" to={`/build/${projects[0].slug}`}>
-                  Explore project
-                </Link>
+              <p className="sub-brand-page__description">{sub.description}</p>
+              {content.highlights?.build && (
+                <ul className="sub-brand-page__disciplines" aria-label="Disciplines">
+                  {content.highlights.build.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
               )}
+              <p className="sub-brand-page__meta">
+                ({pad(projects.length)}) Project{projects.length === 1 ? '' : 's'}
+              </p>
             </div>
-          </div>
+            <div className="sub-brand-page__art">
+              <ArtDrawing name="build" label="synth.build illustration" className="sub-brand-page__art-img" />
+            </div>
+          </section>
+        </div>
+
+        <section className="build-cols" aria-label="synth.build projects" style={{ '--cols': columns }}>
 
           <ol className="build-cols__list">
             {projects.map((project, i) => (
               <li key={project.slug} className="build-col build-col--project">
                 <Link className="build-col__link" to={`/build/${project.slug}`}>
                   <img className="build-col__img" src={cover(project)} alt="" />
-                  <span className="build-col__top">{(project.facts ?? []).map((f) => f.value).join(' · ')}</span>
+                  <span className="build-col__top">{(project.facts ?? []).slice(0, 2).map((f) => f.value).join(' · ')}</span>
                   <span className="build-col__body">
                     <span className="build-col__num">{pad(i + 1)}</span>
                     <span className="build-col__label">{project.name}</span>

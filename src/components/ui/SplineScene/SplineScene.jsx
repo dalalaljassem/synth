@@ -9,13 +9,16 @@ import './SplineScene.css';
  *   interactions work while links and buttons underneath stay clickable.
  * - `reach` (0–1) scales how far from the centre the forwarded pointer goes,
  *   keeping the scene's moving parts inside its own bounds.
+ * - `scale` ({ name, value }): scales one object of the scene once it loads.
+ *   Scaling a Shape Blend group widens the box its blobs are drawn in (and
+ *   makes the blobs bigger), so they can travel edge to edge uncut.
  * - Rendering runs only while the pointer is moving and the layer is on screen;
  *   after IDLE_MS of stillness it pauses on its last frame (the scene's
  *   shape blending is heavy, so it must not run constantly).
  */
 const IDLE_MS = 1500;
 
-export function SplineScene({ scene, className = '', reach = 1 }) {
+export function SplineScene({ scene, className = '', reach = 1, scaleObject = '', scaleBy = 1 }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -109,6 +112,14 @@ export function SplineScene({ scene, className = '', reach = 1 }) {
       app = new Application(canvas);
       await app.load(scene);
       if (disposed) return;
+      if (scaleObject && scaleBy !== 1) {
+        const target = app.findObjectByName(scaleObject);
+        if (target) {
+          target.scale.x *= scaleBy;
+          target.scale.y *= scaleBy;
+          target.scale.z *= scaleBy;
+        }
+      }
       // Paint the page's own background (a transparent canvas leaves trails)
       app.setBackgroundColor(getComputedStyle(document.body).backgroundColor || '#ffffff');
       wrap.classList.add('is-ready');
@@ -137,7 +148,7 @@ export function SplineScene({ scene, className = '', reach = 1 }) {
       window.removeEventListener('pointermove', forward);
       app?.dispose?.();
     };
-  }, [scene, reach]);
+  }, [scene, reach, scaleObject, scaleBy]);
 
   return (
     <div ref={wrapRef} className={`spline-scene ${className}`.trim()} aria-hidden="true">

@@ -290,11 +290,11 @@
 /* ===== project page: the film first, the drawing slides over it ===== */
 .build-hero {
   position: sticky;
-  top: var(--header-height); /* stays put under the bar while the drawing slides over */
+  top: 0; /* full screen, behind the floating pill; stays put while the drawing slides over */
   z-index: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  height: calc(100svh - var(--header-height));
+  height: 100svh;
   background: #0e0e0e;
   color: var(--color-white);
   overflow: hidden;
@@ -304,6 +304,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  padding-top: calc(var(--header-height) + var(--space-3)) !important; /* clear the pill */
   padding: var(--space-5) var(--gutter);
 }
 
@@ -319,6 +320,25 @@
 
 .build-hero__back:hover {
   color: var(--color-white);
+}
+
+/* the synth.build mark, white with the build dot, like the other sections' marks */
+.build-hero__mark {
+  display: block;
+  width: auto;
+  height: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem);
+  color: var(--color-white);
+  --mark-dot: var(--accent);
+}
+
+.build-hero__text-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #8a8a8a;
+  font-family: var(--font-mono);
+  font-size: var(--text-footnote);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
 }
 
 .build-hero__title {
@@ -365,6 +385,33 @@
   object-fit: cover;
 }
 
+/* light opening panel (tone: 'light' in the project's data) */
+.build-hero--light {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.build-hero--light .build-hero__mark {
+  color: var(--color-black);
+}
+
+.build-hero--light .build-hero__back {
+  color: #6b6b6b;
+}
+
+.build-hero--light .build-hero__back:hover {
+  color: var(--color-black);
+}
+
+.build-hero--light .build-hero__text {
+  color: #3a3a3a;
+}
+
+.build-hero--light .build-hero__facts dt,
+.build-hero--light .build-hero__text-label {
+  color: #8a8a8a;
+}
+
 /* everything after the film covers it */
 .build-project-page .build-arch,
 .build-project-page .sub-brand-page__footer {
@@ -374,6 +421,11 @@
 
 .build-project-page .build-transform {
   box-shadow: 0 -2rem 4rem rgba(0, 0, 0, 0.35);
+}
+
+/* light projects: a faint, soft edge as the drawing slides over the white panel */
+.build-project-page--light .build-transform {
+  box-shadow: 0 -1rem 2.5rem rgba(0, 0, 0, 0.06);
 }
 
 @media (min-width: 64rem) {
@@ -395,7 +447,7 @@
   /* portrait film at full height */
   .build-hero__video {
     width: auto;
-    height: calc(100svh - var(--header-height));
+    height: 100svh;
     aspect-ratio: 4 / 5;
   }
 }

@@ -6,6 +6,14 @@
  * Image paths are relative to /public.
  */
 
+// synth.build's approach: the four principles every project page scrolls through
+const BUILD_PRINCIPLES = [
+  { step: 'Direction', title: 'Idea Before Image', text: 'Every project starts with a clear spatial idea: proportion, hierarchy and movement, tested before anything is rendered.' },
+  { step: 'System', title: 'Structure as Foundation', text: 'Structure, services and tolerances are resolved early. A building has to be buildable and exact, not only expressive.' },
+  { step: 'Material', title: 'Material Intelligence', text: 'Materials are chosen for climate, longevity and how they age under the Gulf sun: glass, metal, stone and timber that earn their place.' },
+  { step: 'Resolution', title: 'Detail as Discipline', text: 'Junctions, edges and finishes are refined through every stage, so nothing is left to chance on site.' },
+];
+
 export const siteContent = {
   brand: {
     name: 'SYNTH',
@@ -51,6 +59,10 @@ export const siteContent = {
     // How far the droplets chase the cursor (0–1). Lower keeps them inside the
     // scene's blend bounds, which otherwise slice them with a hard edge.
     blobReach: 0.5,
+    // Scales the scene's blend group when it loads: a wider box for the blobs to
+    // move in (no hard cut at the edges of wide screens) and bigger blobs.
+    blobBlend: 'Shape Blend 2',
+    blobBlendScale: 1.6,
   },
 
   // Option A — looping object videos drifting under the hero.
@@ -74,36 +86,26 @@ export const siteContent = {
   world: {
     label: 'synth. world',
     intro: 'Familiar objects, pressed by synth.',
+    // The 11 kept objects, in four columns balanced by tile shape (ratio = height / width)
     columns: [
       [
         { id: 'typewriter-v', title: 'Typewriter', ratio: 1.78, video: '/videos/world/typewriter.mp4', poster: '/videos/world/typewriter.jpg' },
         { id: 'visitor-pass-i', title: 'Visitor pass', ratio: 1.24, image: '/images/world/visitor-pass.jpg' },
         { id: 'jenga-i', title: 'Jenga', ratio: 1.24, image: '/images/world/jenga.jpg' },
-        { id: 'clock-v', title: 'Clock', ratio: 1.78, video: '/videos/world/clock.mp4', poster: '/videos/world/clock.jpg' },
       ],
       [
-        { id: 'tie-i', title: 'Tie', ratio: 1.24, image: '/images/world/tie.jpg' },
         { id: 'rubiks-cube-v', title: 'Rubik’s cube', ratio: 1.78, video: '/videos/world/rubiks-cube.mp4', poster: '/videos/world/rubiks-cube.jpg' },
         { id: 'container-i', title: 'Container', ratio: 1.24, image: '/images/world/container.jpg' },
-        { id: 'record-player-v', title: 'Record player', ratio: 1.33, video: '/videos/world/record-player.mp4', poster: '/videos/world/record-player.jpg' },
+        { id: 'record-player-i', title: 'Record player', ratio: 1.24, image: '/images/world/record-player.jpg' },
       ],
       [
         { id: 'fortune-teller-v', title: 'Fortune teller', ratio: 1.78, video: '/videos/world/fortune-teller.mp4', poster: '/videos/world/fortune-teller.jpg' },
-        { id: 'tote-bag-i', title: 'Tote bag', ratio: 1.24, image: '/images/world/tote-bag.jpg' },
         { id: 'toaster-i', title: 'Toaster', ratio: 1.62, image: '/images/world/toaster.jpg' },
-        { id: 'receipt-printer-i', title: 'Receipt printer', ratio: 1.24, image: '/images/world/receipt-printer.jpg' },
-      ],
-      [
-        { id: 'creative-fuel-i', title: 'Creative fuel', ratio: 1.24, image: '/images/world/creative-fuel.jpg' },
-        { id: 'moss-tablet-v', title: 'Moss tablet', ratio: 1.78, video: '/videos/world/moss-tablet.mp4', poster: '/videos/world/moss-tablet.jpg' },
-        { id: 'folder-stack-i', title: 'Folder stack', ratio: 1.24, image: '/images/world/folder-stack.jpg' },
         { id: 'concrete-speaker-v', title: 'Concrete speaker', ratio: 1.33, video: '/videos/world/concrete-speaker.mp4', poster: '/videos/world/concrete-speaker.jpg' },
       ],
       [
-        { id: 'record-player-i', title: 'Record player', ratio: 1.24, image: '/images/world/record-player.jpg' },
-        { id: 'pen-v', title: 'Pen', ratio: 1.78, video: '/videos/world/pen.mp4', poster: '/videos/world/pen.jpg' },
-        { id: 'breakfast-tray-i', title: 'Breakfast tray', ratio: 1.24, image: '/images/world/breakfast-tray.jpg' },
-        { id: 'breakfast-tray-v', title: 'Breakfast tray', ratio: 1.78, video: '/videos/world/breakfast-tray.mp4', poster: '/videos/world/breakfast-tray.jpg' },
+        { id: 'moss-tablet-v', title: 'Moss tablet', ratio: 1.78, video: '/videos/world/moss-tablet.mp4', poster: '/videos/world/moss-tablet.jpg' },
+        { id: 'breakfast-tray-v', title: 'Toast', ratio: 1.78, video: '/videos/world/breakfast-tray.mp4', poster: '/videos/world/breakfast-tray.jpg' },
       ],
     ],
   },
@@ -152,7 +154,7 @@ export const siteContent = {
     items: [
       { id: 'formed', name: 'synth.formed', meta: '21', color: '#cdf408', status: 'live', href: '/formed', note: 'This record is under right of synth. Kuwait City, Kuwait' },
       { id: 'objects', name: 'synth.objects', meta: '01', color: '#e8502a', status: 'live', href: '/objects', note: 'Objects pressed by synth. Now playing: Studio Sweat' },
-      { id: 'build', name: 'synth.build', meta: '01', color: '#028985', status: 'live', href: '/build', note: 'Built by synth. Now playing: the café pavilion' },
+      { id: 'build', name: 'synth.build', meta: '02', color: '#028985', status: 'live', href: '/build', note: 'Built by synth. Now playing: San Tee Pavilion' },
       { id: 'systems', name: 'synth.systems', meta: 'WIP', color: '#744dc8', status: 'wip', note: 'Currently in the studio. Release date to be announced' },
     ],
   },
@@ -198,24 +200,21 @@ export const siteContent = {
       // one entry per project: /build lists them as columns, /build/<slug> is the page
       projects: [
         {
-          slug: 'cafe-pavilion', // → /build/cafe-pavilion
-          name: 'The Café Pavilion',
+          slug: 'san-tee-pavilion', // → /build/san-tee-pavilion
+          name: 'San Tee Pavilion',
           title: 'Pavilion',
+          // the concept: shown under the details on the project page
           description:
-            'An open-air café under a mirrored canopy: fluted glass, chrome rails and burl-wood seating set among palms, built around the ritual of slowing down for coffee.',
+            'The capital T of the Santa Nata logo, extracted and translated into architecture. The crossbar becomes a thin floating canopy; the stem becomes a fluted glass spine. Burl wood, brushed steel and terrazzo turn a single letter into a place to sit, perch and linger.',
           facts: [
-            { label: 'Program', value: 'Café' },
-            { label: 'Status', value: 'Concept' },
-            { label: 'Year', value: '2026' },
+            { label: 'Client', value: 'Santa Nata' },
+            { label: 'Location', value: 'Murooj, Kuwait' },
+            { label: 'Area', value: '80 sqm' },
+            { label: 'Typology', value: 'Open-air F&B pavilion' },
+            { label: 'Status', value: 'Design proposal' },
           ],
-          // project page: the four principles, with the drawing → render video
-          // played by scroll beside them
-          principles: [
-            { step: 'Direction', title: 'Idea Before Image', text: 'Every project starts with a clear spatial idea: proportion, hierarchy and movement, tested before anything is rendered.' },
-            { step: 'System', title: 'Structure as Foundation', text: 'Structure, services and tolerances are resolved early. A building has to be buildable and exact, not only expressive.' },
-            { step: 'Material', title: 'Material Intelligence', text: 'Materials are chosen for climate, longevity and how they age under the Gulf sun: glass, metal, stone and timber that earn their place.' },
-            { step: 'Resolution', title: 'Detail as Discipline', text: 'Junctions, edges and finishes are refined through every stage, so nothing is left to chance on site.' },
-          ],
+          // project page: the four principles, with the drawing turning into the render by scroll
+          principles: BUILD_PRINCIPLES,
           // the section drawing that turns into the render (same framing, 864 × 1080);
           // callout and level positions are in the drawing's pixels
           section: {
@@ -241,13 +240,61 @@ export const siteContent = {
           },
           video: '/videos/build/kiosk-artwork.mp4',
           poster: '/images/build/kiosk/artwork-poster.webp',
+          cover: '/images/build/kiosk/close-up-1.webp', // the /build column
+          // gallery: wide (16:9) views first, then the upright ones as a grid; ratio = width / height
           views: [
-            { label: 'Front elevation', image: '/images/build/kiosk/front.webp', thumb: '/images/build/kiosk/front-thumb.webp' },
-            { label: 'Exterior perspective', image: '/images/build/kiosk/exterior.webp', thumb: '/images/build/kiosk/exterior-thumb.webp' },
-            { label: 'Seating detail', image: '/images/build/kiosk/close-up-1.webp', thumb: '/images/build/kiosk/close-up-1-thumb.webp', focus: '50% 60%' },
-            { label: 'Counter detail', image: '/images/build/kiosk/close-up-2.webp', thumb: '/images/build/kiosk/close-up-2-thumb.webp', focus: '50% 45%' },
-            { label: 'Seating close-up', image: '/images/build/kiosk/close-up-3.webp', thumb: '/images/build/kiosk/close-up-3-thumb.webp', focus: '50% 55%' },
-            { label: 'Table from above', image: '/images/build/kiosk/axon.webp', thumb: '/images/build/kiosk/axon-thumb.webp', focus: '50% 40%' },
+            { label: 'Front elevation', ratio: 1.6, image: '/images/build/kiosk/front.webp', thumb: '/images/build/kiosk/front-thumb.webp' },
+            { label: 'Exterior perspective', ratio: 1.78, image: '/images/build/kiosk/exterior.webp', thumb: '/images/build/kiosk/exterior-thumb.webp' },
+            { label: 'Seating detail', ratio: 0.8, image: '/images/build/kiosk/close-up-1.webp', thumb: '/images/build/kiosk/close-up-1-thumb.webp', focus: '50% 60%' },
+            { label: 'Counter detail', ratio: 0.8, image: '/images/build/kiosk/close-up-2.webp', thumb: '/images/build/kiosk/close-up-2-thumb.webp', focus: '50% 45%' },
+            { label: 'Seating close-up', ratio: 0.56, image: '/images/build/kiosk/close-up-3.webp', thumb: '/images/build/kiosk/close-up-3-thumb.webp', focus: '50% 55%' },
+            { label: 'Table from above', ratio: 0.8, image: '/images/build/kiosk/axon.webp', thumb: '/images/build/kiosk/axon-thumb.webp', focus: '50% 40%' },
+          ],
+        },
+        {
+          slug: 'soft-play', // → /build/soft-play
+          name: 'Soft Play',
+          tone: 'light', // white opening panel and gallery (default 'dark': black)
+          title: 'A Children’s Playroom',
+          description:
+            'A room shaped around light, movement and play. A window and two cove-lit rings fill the space with soft daylight, while a single play loop runs through it: up the stairs and climbing wall, across the lookout, down an oak spiral slide and into a pit of sage foam cubes. A hidden door sits in painted hills that double as a road for toy cars, and a fluted partition opens to the living room so the kids are always in clear sight.',
+          facts: [
+            { label: 'Location', value: 'Kuwait' },
+            { label: 'Area', value: '24 sqm' },
+            { label: 'Typology', value: 'Residential children’s playroom' },
+            { label: 'Status', value: 'Design proposal' },
+          ],
+          principles: BUILD_PRINCIPLES,
+          // a perspective study: the line drawing and the render from the project film
+          section: {
+            title: 'Play loop',
+            scale: null, // a perspective, not to scale
+            paper: '#e9eef0',
+            drawing: '/images/build/softplay/section-drawing.webp',
+            render: '/images/build/softplay/section-render.webp',
+            levels: [],
+            callouts: [
+              { label: 'Arched openings', x: 120, y: 130, side: 'top' },
+              { label: 'Lookout', x: 420, y: 300, side: 'top' },
+              { label: 'Gym rings', x: 600, y: 470, side: 'top' },
+              { label: 'Climbing wall', x: 60, y: 640, side: 'bottom' },
+              { label: 'Porthole', x: 220, y: 600, side: 'bottom', row: 1 },
+              { label: 'Climbing rope', x: 350, y: 640, side: 'bottom' },
+              { label: 'Foam cube pit', x: 480, y: 980, side: 'bottom', row: 1 },
+              { label: 'Oak spiral slide', x: 700, y: 560, side: 'bottom' },
+            ],
+          },
+          video: '/videos/build/softplay-film.mp4',
+          poster: '/images/build/softplay/film-poster.webp',
+          cover: '/images/build/softplay/slide-foam-pit.webp',
+          views: [
+            { label: 'Axonometric reveal', ratio: 1.78, video: '/videos/build/softplay-axon.mp4', image: '/images/build/softplay/axon-poster.webp', thumb: '/images/build/softplay/slide-foam-pit-thumb.webp' },
+            { label: 'The room', ratio: 1.78, image: '/images/build/softplay/the-room.webp', thumb: '/images/build/softplay/the-room-thumb.webp' },
+            { label: 'Climbing wall and foam pit', ratio: 1.78, image: '/images/build/softplay/climbing-wall.webp', thumb: '/images/build/softplay/climbing-wall-thumb.webp' },
+            { label: 'Oak spiral slide', ratio: 0.8, image: '/images/build/softplay/slide-foam-pit.webp', thumb: '/images/build/softplay/slide-foam-pit-thumb.webp' },
+            { label: 'Play table by the window', ratio: 0.8, image: '/images/build/softplay/window-table.webp', thumb: '/images/build/softplay/window-table-thumb.webp' },
+            { label: 'Hidden door in the painted hills', ratio: 0.8, image: '/images/build/softplay/hidden-door.webp', thumb: '/images/build/softplay/hidden-door-thumb.webp' },
+            { label: 'Reading nook', ratio: 0.8, image: '/images/build/softplay/reading-nook.webp', thumb: '/images/build/softplay/reading-nook-thumb.webp' },
           ],
         },
       ],
@@ -267,7 +314,6 @@ export const siteContent = {
           {
             id: 'ramadan-hamper-pouf',
             name: 'Ramadan Hamper Pouf',
-            turntableScale: 0.7, // smaller on the objects turntable
             meta: '01 / Nagwa',
             image: '/images/objects/ramadan-hamper-pouf.webp',
             thumb: '/images/objects/ramadan-hamper-pouf-sm.webp',

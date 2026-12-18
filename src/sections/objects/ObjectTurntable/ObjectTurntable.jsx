@@ -147,6 +147,17 @@ export function ObjectTurntable({ items = [], label = 'Objects' }) {
     motion.current.angle += (e.key === 'ArrowLeft' ? 1 : -1) * (TAU / Math.max(n, 1));
   };
 
+  // phones and tablets: the open object covers the whole page, so the page behind stays still
+  useEffect(() => {
+    if (!selected || !window.matchMedia('(max-width: 63.99rem)').matches) return undefined;
+    const root = document.documentElement;
+    const before = root.style.overflow;
+    root.style.overflow = 'hidden';
+    return () => {
+      root.style.overflow = before;
+    };
+  }, [selected]);
+
   useEffect(() => {
     if (!selected) return undefined;
     const onKey = (event) => event.key === 'Escape' && setSelected(null);
@@ -178,7 +189,6 @@ export function ObjectTurntable({ items = [], label = 'Objects' }) {
               key={item.id}
               ref={(el) => (objRefs.current[i] = el)}
               className="object-turntable__object"
-              style={{ '--item-scale': item.turntableScale ?? 1 }}
             >
               <button
                 type="button"
@@ -189,7 +199,20 @@ export function ObjectTurntable({ items = [], label = 'Objects' }) {
                 }}
                 aria-label={`Open ${item.name}`}
               >
-                <img src={item.image} alt="" draggable="false" decoding="async" />
+                <img
+                  src={item.image}
+                  alt=""
+                  draggable="false"
+                  decoding="async"
+                  onLoad={(e) => {
+                    // same visual weight for every object: each one covers the same area,
+                    // so slim chairs stand taller and wide pieces sit lower
+                    const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                    if (!w || !h) return;
+                    const k = Math.min(1.3, 0.8 / Math.sqrt(w / h));
+                    e.currentTarget.closest('li')?.style.setProperty('--item-scale', k.toFixed(3));
+                  }}
+                />
                 <span className="object-turntable__tag">+ {item.name}</span>
               </button>
             </li>

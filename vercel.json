@@ -1,3 +1,15 @@
 {
-  "rewrites": [{ "source": "/((?!.*\\.).*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/build/cafe-pavilion",
+      "destination": "/build/san-tee-pavilion",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!.*\\.).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

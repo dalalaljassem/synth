@@ -77,7 +77,7 @@
 }
 
 /*
- * Desktop: five columns of equal height. Each tile grows in proportion to
+ * Desktop: columns of equal height. Each tile grows in proportion to
  * its own shape (--item-ratio = height / width), so every column is filled
  * edge to edge with no gaps.
  */
@@ -93,7 +93,7 @@
     flex-direction: column;
     gap: 2px;
     min-width: 0;
-    height: calc((100cqw - 8px) / 5 * 5.85);
+    height: calc((100cqw - (var(--world-cols, 5) - 1) * 2px) / var(--world-cols, 5) * var(--world-stack, 5.85));
   }
 
   .world-section__item {
