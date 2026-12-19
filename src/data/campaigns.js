@@ -105,7 +105,7 @@ const CAMPAIGNS = {
   'studio-sweat': [
     { title: 'Stay Spicy', slides: [1, 2, 3, 4, 5, 6, { video: 'stay-spicy-video' }], cover: 'cover-stay-spicy' },
     { title: 'The Sculpt Formula', slides: [7, 8, 9, 10, 11] },
-    { title: 'House of Cards', slides: [12, 13, 14, 15], cover: 'cover-house-of-cards' },
+    { title: 'House of Cards', slides: [12, 13, 14, 15], cover: 'cover-house-of-cards', hidden: true }, // hidden for now
   ],
   bocado: [{ title: 'Bold Red', slides: [1, 2, 3, { video: 'reel-1' }], cover: 'cover-bold-red' }],
   'bbt': [{ title: 'Fright Bites', slides: [1, 2, 3, 4], cover: 'slide-04' }],
@@ -131,7 +131,7 @@ const COVERS = {
 const imagePath = (slug, name) => `/images/projects/${slug}/${name}.jpg`;
 
 function explicitCampaigns(project, list) {
-  return list.map((item, index) => {
+  return list.filter((item) => !item.hidden).map((item, index) => {
     const slides = item.slides.map((ref, i) => {
       if (typeof ref === 'number') return project.slides[ref - 1];
       if (typeof ref === 'string') {

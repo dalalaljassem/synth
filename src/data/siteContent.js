@@ -153,7 +153,7 @@ export const siteContent = {
     title: 'Track List',
     items: [
       { id: 'formed', name: 'synth.formed', meta: '21', color: '#cdf408', status: 'live', href: '/formed', note: 'This record is under right of synth. Kuwait City, Kuwait' },
-      { id: 'objects', name: 'synth.objects', meta: '01', color: '#e8502a', status: 'live', href: '/objects', note: 'Objects pressed by synth. Now playing: Studio Sweat' },
+      { id: 'objects', name: 'synth.objects', meta: '01', color: '#e8502a', status: 'live', href: '/objects', note: 'Objects pressed by synth. Now playing: Nagwa' },
       { id: 'build', name: 'synth.build', meta: '02', color: '#028985', status: 'live', href: '/build', note: 'Built by synth. Now playing: San Tee Pavilion' },
       { id: 'systems', name: 'synth.systems', meta: 'WIP', color: '#744dc8', status: 'wip', note: 'Currently in the studio. Release date to be announced' },
     ],
@@ -327,6 +327,7 @@ export const siteContent = {
           },
           {
             id: 'solitaire-playing-cards',
+            hidden: true, // hidden for now
             name: 'Solitaire Playing Cards',
             meta: '02 / Studio Sweat',
             image: '/images/objects/solitaire-playing-cards.webp',
@@ -454,7 +455,10 @@ export const siteContent = {
             // DRAFT copy: not in the objects PDF yet
             description: 'A slender chair inspired by Kuwait’s Liberation Tower, translating its tapering spire and observation deck into a tall, needle-like back, a disc seat, and a tiled teal base.',
           },
-        ],
+        ]
+          // hidden items stay in the list but don't show; the rest are renumbered 01, 02…
+          .filter((item) => !item.hidden)
+          .map((item, index) => ({ ...item, meta: item.meta?.replace(/^\d+/, String(index + 1).padStart(2, '0')) })),
       },
       showcase: {
         label: 'Selected work',
