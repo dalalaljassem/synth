@@ -63,6 +63,7 @@ export const siteContent = {
     // move in (no hard cut at the edges of wide screens) and bigger blobs.
     blobBlend: 'Shape Blend 2',
     blobBlendScale: 1.6,
+    blobBlendScaleMobile: 0.7, // phones: smaller blobs on the narrow screen
   },
 
   // Option A — looping object videos drifting under the hero.
@@ -100,7 +101,6 @@ export const siteContent = {
       ],
       [
         { id: 'fortune-teller-v', title: 'Fortune teller', ratio: 1.78, video: '/videos/world/fortune-teller.mp4', poster: '/videos/world/fortune-teller.jpg' },
-        { id: 'toaster-i', title: 'Toaster', ratio: 1.62, image: '/images/world/toaster.jpg' },
         { id: 'concrete-speaker-v', title: 'Concrete speaker', ratio: 1.33, video: '/videos/world/concrete-speaker.mp4', poster: '/videos/world/concrete-speaker.jpg' },
       ],
       [

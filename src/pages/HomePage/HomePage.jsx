@@ -46,7 +46,11 @@ export function HomePage() {
               scene={hero.blobScene}
               reach={hero.blobReach}
               scaleObject={hero.blobBlend}
-              scaleBy={hero.blobBlendScale}
+              scaleBy={
+                typeof window !== 'undefined' && window.matchMedia('(max-width: 47.99rem)').matches
+                  ? (hero.blobBlendScaleMobile ?? hero.blobBlendScale)
+                  : hero.blobBlendScale
+              }
               className="home-page__blob"
             />}
           <HeroSection
