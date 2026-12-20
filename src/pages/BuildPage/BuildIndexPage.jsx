@@ -9,7 +9,7 @@ import { getSiteContent } from '@/services/contentService';
 import '@/pages/SubBrandPage/SubBrandPage.css';
 import './BuildPage.css';
 
-const MIN_COLUMNS = 4; // empty slots read "In the studio" until there are this many projects
+const MIN_COLUMNS = 0; // set to 4 to bring back the "In the studio" slots until there are this many projects
 const pad = (n) => String(n).padStart(2, '0');
 const cover = (p) => p.cover ?? p.views?.find((v) => /close-up-1/.test(v.image))?.image ?? p.views?.[0]?.image ?? p.poster;
 

@@ -297,6 +297,52 @@ export const siteContent = {
             { label: 'Reading nook', ratio: 0.8, image: '/images/build/softplay/reading-nook.webp', thumb: '/images/build/softplay/reading-nook-thumb.webp' },
           ],
         },
+        {
+          slug: 'brick-hollow', // → /build/brick-hollow
+          name: 'Brick Hollow',
+          title: 'A Facade Written in Brick',
+          description:
+            'A new skin for an existing house, built from a single clay brick laid three ways. Flush where the house needs privacy, hollowed where it needs light and air, pushed out where it needs shade. No cladding, no applied ornament: the pattern is the structure itself. Set against raw concrete, the facade becomes a study in light, depth and shadow.',
+          facts: [
+            { label: 'Client', value: 'Private residence' },
+            { label: 'Location', value: 'Khiran, Kuwait' },
+            { label: 'Typology', value: 'Residential facade redesign' },
+            { label: 'Status', value: 'Design proposal' },
+          ],
+          principles: BUILD_PRINCIPLES,
+          // a perspective study of the courtyard stair: line drawing and render from the project film
+          section: {
+            title: 'Courtyard stair',
+            scale: null, // a perspective, not to scale
+            paper: '#e9eff0',
+            drawing: '/images/build/brickhollow/section-drawing.webp',
+            render: '/images/build/brickhollow/section-render.webp',
+            levels: [],
+            callouts: [
+              { label: 'Pushed-out brick', x: 100, y: 250, side: 'top' },
+              { label: 'Glass stair core', x: 300, y: 120, side: 'top', row: 1 },
+              { label: 'Slit windows', x: 460, y: 380, side: 'top' },
+              { label: 'Trailing planters', x: 650, y: 250, side: 'top', row: 1 },
+              { label: 'Recessed glazing', x: 60, y: 650, side: 'bottom' },
+              { label: 'Flush brick', x: 330, y: 460, side: 'bottom', row: 1 },
+              { label: 'Hollowed brick screen', x: 640, y: 420, side: 'bottom' },
+              { label: 'Courtyard palm', x: 520, y: 920, side: 'bottom', row: 1 },
+            ],
+          },
+          video: '/videos/build/brickhollow-film.mp4',
+          poster: '/images/build/brickhollow/film-poster.webp',
+          cover: '/images/build/brickhollow/street.webp',
+          views: [
+            { label: 'Courtyard stair reveal', ratio: 1.78, video: '/videos/build/brickhollow-stair.mp4', image: '/images/build/brickhollow/stair-poster.webp', thumb: '/images/build/brickhollow/front-thumb.webp' },
+            { label: 'Aerial view', ratio: 1.78, image: '/images/build/brickhollow/aerial.webp', thumb: '/images/build/brickhollow/aerial-thumb.webp' },
+            { label: 'Street front', ratio: 1.78, image: '/images/build/brickhollow/front.webp', thumb: '/images/build/brickhollow/front-thumb.webp' },
+            { label: 'Brick screen and concrete base', ratio: 1.78, image: '/images/build/brickhollow/brick-screen.webp', thumb: '/images/build/brickhollow/brick-screen-thumb.webp' },
+            { label: 'Beach terrace', ratio: 0.8, image: '/images/build/brickhollow/beach-terrace.webp', thumb: '/images/build/brickhollow/beach-terrace-thumb.webp' },
+            { label: 'Balcony screen', ratio: 0.8, image: '/images/build/brickhollow/balcony.webp', thumb: '/images/build/brickhollow/balcony-thumb.webp' },
+            { label: 'From the street', ratio: 0.8, image: '/images/build/brickhollow/street.webp', thumb: '/images/build/brickhollow/street-thumb.webp' },
+            { label: 'The courtyard from above', ratio: 0.8, image: '/images/build/brickhollow/courtyard-top.webp', thumb: '/images/build/brickhollow/courtyard-top-thumb.webp' },
+          ],
+        },
       ],
     },
     objects: {
